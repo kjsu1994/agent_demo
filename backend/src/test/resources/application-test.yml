@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:academytest;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  session:
+    store-type: none
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.session.SessionAutoConfiguration
+
+app:
+  storage:
+    type: local
+    local-dir: build/test-storage
+  gotenberg:
+    url: ""
+  admin:
+    email: instructor@test.local
+    password: password123!
+    name: 테스트 강사
+  seed-sample-data: true

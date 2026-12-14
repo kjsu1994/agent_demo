@@ -1,0 +1,56 @@
+# 로컬 개발 시 인프라(PostgreSQL, Redis, MinIO, Gotenberg)만 실행하기 위한 Compose 파일
+# 사용법: docker compose -f docker-compose.infra.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: academy-dev-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-academy}
+      POSTGRES_USER: ${POSTGRES_USER:-academy_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-academy_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: academy-dev-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-academy_redis_pass}
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: academy-dev-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-academy_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-academy_minio_pass}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      # 호스트 프로젝트 폴더(기본 ./data/minio)에 직접 저장 (WSL / Windows Docker 공용)
+      - ${MINIO_DATA_DIR:-./data/minio}:/data
+
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    container_name: academy-dev-gotenberg
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    command:
+      - "gotenberg"
+      - "--api-timeout=60s"
+      - "--libreoffice-disable-routes=false"
+      - "--chromium-disable-routes=true"
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:

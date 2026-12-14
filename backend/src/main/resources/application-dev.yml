@@ -1,0 +1,25 @@
+# Docker 없이 로컬에서 빠르게 개발/테스트할 때 사용하는 프로파일
+spring:
+  datasource:
+    url: jdbc:h2:file:../data/local-dev/academy-dev-db;MODE=PostgreSQL;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  session:
+    store-type: none
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.session.SessionAutoConfiguration
+
+app:
+  storage:
+    type: local
+    local-dir: ../data/local-dev/files
+  gotenberg:
+    url: ""
+  seed-sample-data: true

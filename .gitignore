@@ -1,0 +1,27 @@
+# Environment variables
+.env
+.env.local
+
+# MinIO & local dev persisted files (keep directory placeholder only)
+data/minio/*
+!data/minio/.gitkeep
+data/local-dev/*
+!data/local-dev/.gitkeep
+
+# Backend (Gradle / Java)
+backend/.gradle/
+backend/build/
+backend/out/
+backend/*.log
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

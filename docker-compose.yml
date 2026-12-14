@@ -1,0 +1,133 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: academy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-academy}
+      POSTGRES_USER: ${POSTGRES_USER:-academy_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-academy_pass}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-academy_user} -d ${POSTGRES_DB:-academy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: academy-redis
+    restart: unless-stopped
+    command: >
+      redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-academy_redis_pass}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-academy_redis_pass}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: academy-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-academy_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-academy_minio_pass}
+    volumes:
+      # 호스트 프로젝트 폴더(기본 ./data/minio)에 직접 저장 (WSL / Windows Docker 공용)
+      - ${MINIO_DATA_DIR:-./data/minio}:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: academy-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-academy_minio} ${MINIO_ROOT_PASSWORD:-academy_minio_pass};
+      mc mb --ignore-existing local/${MINIO_BUCKET:-academy-assignments};
+      exit 0;
+      "
+
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    container_name: academy-gotenberg
+    restart: unless-stopped
+    command:
+      - "gotenberg"
+      - "--api-timeout=60s"
+      - "--libreoffice-disable-routes=false"
+      - "--chromium-disable-routes=true"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: academy-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      gotenberg:
+        condition: service_started
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-academy}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-academy_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-academy_pass}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-academy_redis_pass}
+      APP_STORAGE_TYPE: minio
+      APP_MINIO_ENDPOINT: http://minio:9000
+      APP_MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-academy_minio}
+      APP_MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-academy_minio_pass}
+      APP_MINIO_BUCKET: ${MINIO_BUCKET:-academy-assignments}
+      APP_GOTENBERG_URL: http://gotenberg:3000
+      APP_ADMIN_EMAIL: ${APP_ADMIN_EMAIL:-instructor@academy.local}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-instructor1234!}
+      APP_ADMIN_NAME: ${APP_ADMIN_NAME:-대표 강사}
+      APP_SEED_SAMPLE_DATA: ${APP_SEED_SAMPLE_DATA:-true}
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-true}
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: academy-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: academy-cloudflared
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    profiles:
+      - tunnel
+
+volumes:
+  postgres_data:
+  redis_data:
