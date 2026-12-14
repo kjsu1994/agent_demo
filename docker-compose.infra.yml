@@ -25,7 +25,7 @@ services:
       - redis_dev_data:/data
 
   minio:
-    image: minio/minio:latest
+    image: cgr.dev/chainguard/minio:latest
     container_name: academy-dev-minio
     restart: unless-stopped
     command: server /data --console-address ":9001"

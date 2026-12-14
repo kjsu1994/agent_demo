@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Service
 @ConditionalOnProperty(name = "app.storage.type", havingValue = "minio", matchIfMissing = true)
@@ -19,6 +20,7 @@ public class MinioStorageService implements ObjectStorageService {
 
     private final MinioClient minioClient;
     private final String bucket;
+    private final AtomicBoolean bucketReady = new AtomicBoolean(false);
 
     public MinioStorageService(AppProperties props) {
         AppProperties.Storage.Minio cfg = props.storage().minio();
@@ -30,21 +32,37 @@ public class MinioStorageService implements ObjectStorageService {
     }
 
     @PostConstruct
-    public void ensureBucket() {
-        try {
-            boolean exists = minioClient.bucketExists(BucketExistsArgs.builder().bucket(bucket).build());
-            if (!exists) {
-                minioClient.makeBucket(MakeBucketArgs.builder().bucket(bucket).build());
-                log.info("Created MinIO bucket: {}", bucket);
+    public void ensureBucketWithRetry() {
+        for (int attempt = 1; attempt <= 5; attempt++) {
+            try {
+                ensureBucket();
+                return;
+            } catch (Exception e) {
+                log.warn("MinIO bucket check attempt {}/5 failed: {}", attempt, e.getMessage());
+                try {
+                    Thread.sleep(1500L);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
             }
-        } catch (Exception e) {
-            log.warn("Could not verify/create MinIO bucket '{}' at startup: {}", bucket, e.getMessage());
         }
+    }
+
+    private void ensureBucket() throws Exception {
+        if (bucketReady.get()) return;
+        boolean exists = minioClient.bucketExists(BucketExistsArgs.builder().bucket(bucket).build());
+        if (!exists) {
+            minioClient.makeBucket(MakeBucketArgs.builder().bucket(bucket).build());
+            log.info("Created MinIO bucket: {}", bucket);
+        }
+        bucketReady.set(true);
     }
 
     @Override
     public void putObject(String key, InputStream inputStream, long size, String contentType) {
         try {
+            ensureBucket();
             minioClient.putObject(PutObjectArgs.builder()
                     .bucket(bucket)
                     .object(key)
