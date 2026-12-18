@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 에이전트 코딩 수업 — 비주얼 마스터 가이드</title>
+  <style>
+
+
+
+    :root {
+      --font-sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "D2Coding", "Cascadia Code", "Consolas", monospace;
+
+      --bg-body: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-soft: #f0f3fa;
+      --bg-code: #0f172a;
+      --bg-code-head: #1e293b;
+
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --cyan: #0ea5e9;
+      --cyan-light: #e0f2fe;
+      --emerald: #10b981;
+      --emerald-light: #d1fae5;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --rose: #f43f5e;
+      --rose-light: #ffe4e6;
+      --violet: #8b5cf6;
+      --violet-light: #ede9fe;
+
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 232px;
+      --topbar-h: 60px;
+      --base-fs: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-soft: #1b2436;
+      --bg-code: #060911;
+      --bg-code-head: #131c2e;
+
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border: #233048;
+      --border-strong: #334466;
+
+      --primary: #818cf8;
+      --primary-light: rgba(99, 102, 241, 0.18);
+      --cyan: #38bdf8;
+      --cyan-light: rgba(56, 189, 248, 0.16);
+      --emerald: #34d399;
+      --emerald-light: rgba(16, 185, 129, 0.16);
+      --amber: #fbbf24;
+      --amber-light: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;
+      --rose-light: rgba(244, 63, 94, 0.16);
+      --violet: #a78bfa;
+      --violet-light: rgba(139, 92, 246, 0.18);
+
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: var(--base-fs); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 240ms ease, color 240ms ease;
+    }
+
+    h1, h2, h3, h4 { margin: 0; letter-spacing: -0.025em; line-height: 1.3; }
+    p { margin: 0; color: var(--text-sub); }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: var(--primary); text-decoration: none; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       Keyframes & Motion
+       ========================================================================== */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ripple {
+      0% { r: 8; opacity: 0.8; }
+      100% { r: 34; opacity: 0; }
+    }
+    @keyframes slideRight {
+      0% { transform: translateX(0); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(220px); opacity: 0; }
+    }
+
+    .flow-line {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    .flow-line-slow {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 2.6s linear infinite;
+    }
+    .float-slow { animation: floatY 3.6s ease-in-out infinite; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Topbar & Progress
+       ========================================================================== */
+    .progress-track {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1200;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+      transition: width 80ms linear;
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; z-index: 1000;
+    }
+    [data-theme="dark"] .topbar { background: rgba(17, 24, 39, 0.85); }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .menu-btn {
+      display: none; width: 36px; height: 36px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-main);
+      font-size: 1.1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff; display: grid; place-items: center; font-size: 0.9rem; font-weight: 800;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .tool-btn {
+      height: 34px; padding: 0 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-surface);
+      color: var(--text-sub); font-size: 0.82rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 150ms ease;
+    }
+    .tool-btn:hover { border-color: var(--primary); color: var(--text-main); }
+    .kbd {
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 1px 5px;
+      border-radius: 4px; background: var(--bg-soft); border: 1px solid var(--border-strong);
+    }
+
+    /* ==========================================================================
+       Layout: Sidebar & Main
+       ========================================================================== */
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+    .sidebar {
+      position: fixed; top: var(--topbar-h); left: 0; bottom: 0; width: var(--sidebar-w);
+      background: var(--bg-surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; z-index: 900;
+      transition: transform 250ms ease;
+    }
+    .sidebar-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; font-weight: 700; color: var(--text-sub);
+    }
+    .ring-wrap { display: flex; align-items: center; gap: 8px; }
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 10px; }
+    .nav-cat {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); padding: 10px 10px 4px;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px;
+      border-radius: 9px; color: var(--text-sub); font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 2px; transition: all 140ms ease;
+    }
+    .nav-link:hover { background: var(--bg-soft); color: var(--text-main); }
+    .nav-link.active { background: var(--primary-light); color: var(--primary); }
+    .nav-dot {
+      width: 22px; height: 22px; border-radius: 7px; font-size: 0.72rem; font-weight: 800;
+      display: grid; place-items: center; background: var(--bg-soft); color: var(--text-muted);
+      border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .nav-link.active .nav-dot { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-link.done .nav-dot { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+      z-index: 850; backdrop-filter: blur(2px);
+    }
+
+    .main {
+      flex: 1; margin-left: var(--sidebar-w);
+      padding: 20px 24px 80px; width: calc(100% - var(--sidebar-w)); max-width: calc(100% - var(--sidebar-w));
+      transition: margin-left 250ms ease, width 250ms ease, max-width 250ms ease;
+    }
+    .wrap { width: 100%; max-width: 100%; margin: 0; }
+
+    /* Desktop Full-Width (Sidebar Collapsed) Mode */
+    body.sidebar-collapsed .sidebar { transform: translateX(-100%); }
+    body.sidebar-collapsed .main {
+      margin-left: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       Hero Visual Stage
+       ========================================================================== */
+    .hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-visual svg { width: 100%; max-height: 270px; height: auto; display: block; }
+    .hero::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      background: var(--bg-soft); color: var(--text-sub); border: 1px solid var(--border);
+    }
+    .tag-p { background: var(--primary-light); color: var(--primary); border-color: transparent; }
+    .tag-g { background: var(--emerald-light); color: var(--emerald); border-color: transparent; }
+    .tag-a { background: var(--amber-light); color: var(--amber); border-color: transparent; }
+
+    .hero h1 { font-size: 2rem; font-weight: 900; margin-bottom: 10px; }
+    .hero-lead { font-size: 0.98rem; color: var(--text-sub); margin-bottom: 18px; }
+    .hero-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-stat {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .mini-stat-ico { font-size: 1.3rem; }
+    .mini-stat-txt b { display: block; font-size: 0.86rem; color: var(--text-main); }
+    .mini-stat-txt span { font-size: 0.75rem; color: var(--text-muted); }
+
+    .hero-visual {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+    }
+
+    /* ==========================================================================
+       Section Card & Visual Primitives
+       ========================================================================== */
+    .sec {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
+    }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      font-size: 0.74rem; font-weight: 800; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 3px;
+    }
+    .sec-title { font-size: 1.42rem; font-weight: 800; }
+    .sec-one-liner { font-size: 0.9rem; color: var(--text-muted); margin-top: 3px; }
+    .done-btn {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text-sub); font-size: 0.78rem; font-weight: 700;
+      flex-shrink: 0; transition: all 150ms ease;
+    }
+    .done-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .done-btn.checked { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .vcard {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; transition: all 180ms ease;
+    }
+    .vcard:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .vcard-ico { font-size: 1.55rem; margin-bottom: 6px; display: block; }
+    .vcard h4 { font-size: 0.96rem; font-weight: 800; margin-bottom: 4px; }
+    .vcard p { font-size: 0.84rem; color: var(--text-sub); }
+
+    .stage {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 15px; padding: 18px; margin-top: 16px;
+    }
+    .stage-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .stage-label { font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+
+    .btn-p {
+      padding: 7px 14px; border-radius: 9px; border: none;
+      background: var(--primary); color: #fff; font-size: 0.82rem; font-weight: 700;
+      transition: filter 140ms ease, transform 120ms ease;
+    }
+    .btn-p:hover { filter: brightness(1.08); }
+    .btn-p:active { transform: scale(0.97); }
+    .btn-o {
+      padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text-main); font-size: 0.82rem; font-weight: 700;
+      transition: all 140ms ease;
+    }
+    .btn-o:hover, .btn-o.active { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+    .caption-bar {
+      margin-top: 12px; padding: 11px 14px; border-radius: 10px;
+      background: var(--bg-surface); border-left: 4px solid var(--primary);
+      font-size: 0.86rem; color: var(--text-sub);
+    }
+    .caption-bar b { color: var(--text-main); }
+
+    /* ==========================================================================
+       Chapter-Specific Interactive Visuals
+       ========================================================================== */
+    /* Ch0: Windows Explorer Mockup */
+    .win-mock {
+      background: var(--bg-surface); border: 1px solid var(--border-strong);
+      border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .win-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; background: var(--bg-soft); border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .win-addr {
+      flex: 1; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 10px; font-family: var(--font-mono); font-size: 0.78rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .win-files {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px;
+    }
+    .win-file {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 10px;
+      text-align: center; transition: all 220ms ease; background: var(--bg-surface);
+    }
+    .win-file.danger { border-color: var(--rose); background: var(--rose-light); }
+    .win-file.safe { border-color: var(--emerald); background: var(--emerald-light); }
+    .win-file-ico { font-size: 1.7rem; display: block; margin-bottom: 4px; }
+    .win-file-name { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; display: block; }
+    .win-file-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Toggle Switch */
+    .switch {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .switch input { display: none; }
+    .switch-track {
+      width: 42px; height: 22px; border-radius: 999px; background: var(--border-strong);
+      position: relative; transition: background 200ms ease;
+    }
+    .switch-track::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+      border-radius: 50%; background: #fff; transition: transform 200ms ease;
+    }
+    .switch input:checked + .switch-track { background: var(--emerald); }
+    .switch input:checked + .switch-track::after { transform: translateX(20px); }
+
+    /* Mini Terminal */
+    .term {
+      background: #0b1120; color: #e2e8f0; border-radius: 10px; padding: 12px 14px;
+      font-family: var(--font-mono); font-size: 0.8rem; min-height: 118px; max-height: 170px;
+      overflow-y: auto; line-height: 1.55;
+    }
+    .t-ps { color: #38bdf8; font-weight: 700; }
+    .t-ok { color: #34d399; }
+    .t-dim { color: #94a3b8; }
+
+    /* Ch1: Bad vs Good Wireframe Visualizer */
+    .wireframe-box {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; min-height: 175px;
+      transition: all 240ms ease;
+    }
+    .wf-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .wf-block {
+      border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; font-weight: 700;
+      border: 1px dashed var(--border-strong); background: var(--bg-soft); flex: 1;
+    }
+    .wf-block.ok { border-style: solid; border-color: var(--emerald); background: var(--emerald-light); color: var(--text-main); }
+    .wf-block.bad { border-color: var(--rose); background: var(--rose-light); color: var(--text-main); }
+
+    /* Tabs & Codebox */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text-sub); font-size: 0.84rem; font-weight: 700;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: popIn 220ms ease; }
+
+    .code-box {
+      border-radius: 13px; overflow: hidden; background: var(--bg-code);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 14px; background: var(--bg-code-head);
+    }
+    .code-title {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.78rem; color: #cbd5e1;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .copy-btn {
+      padding: 5px 12px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 0.78rem; font-weight: 700;
+    }
+    .copy-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .copy-btn.copied { background: var(--emerald); border-color: var(--emerald); }
+    .code-box pre {
+      margin: 0; padding: 16px; max-height: 430px; overflow: auto;
+      white-space: pre-wrap; word-break: break-word;
+      font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.62; color: #e2e8f0;
+    }
+
+    /* Ch3: Language Stat Bars */
+    .lang-card {
+      background: var(--bg-surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 15px; transition: all 220ms ease;
+    }
+    .lang-card.glow {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+      transform: translateY(-3px);
+    }
+    .bar-row { margin-top: 8px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 0.73rem; color: var(--text-muted); margin-bottom: 3px; }
+    .bar-track { height: 6px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 500ms ease; }
+
+    /* Ch5: Live Layer Sandbox */
+    .layer-demo-card {
+      width: 100%; max-width: 380px; margin: 0 auto;
+      transition: all 280ms ease;
+    }
+    .layer-demo-card.styled {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .layer-demo-card.styled .ld-thumb {
+      height: 76px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+    .layer-demo-card:not(.styled) .ld-thumb {
+      border: 1px solid #999; padding: 6px; margin-bottom: 6px; font-family: serif;
+    }
+    .layer-demo-card.styled .ld-btn {
+      width: 100%; padding: 9px; border-radius: 9px; border: none;
+      background: var(--primary); color: #fff; font-weight: 700; margin-top: 10px;
+    }
+    .layer-demo-card:not(.styled) .ld-btn {
+      margin-top: 6px; padding: 2px 8px;
+    }
+
+    /* Ch6: Disk Meter */
+    .disk-meter {
+      height: 16px; border-radius: 999px; background: var(--bg-surface);
+      border: 1px solid var(--border); overflow: hidden; position: relative;
+    }
+    .disk-fill {
+      height: 100%; width: 88%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--amber), var(--rose));
+      transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1), background 400ms ease;
+    }
+    .disk-fill.healthy { background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
+
+    /* SVG Interactive Nodes */
+    .svg-box {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; overflow-x: auto;
+    }
+    .svg-box svg { display: block; margin: 0 auto; width: 100%; max-width: 1180px; max-height: 300px; height: auto; }
+    .node-btn { cursor: pointer; transition: all 160ms ease; }
+    .node-btn:hover rect { stroke-width: 2.6; filter: brightness(1.04); }
+    .node-btn.active rect { stroke: #f59e0b !important; stroke-width: 3 !important; }
+
+    /* Ch8: Docker Bind Mount Visual */
+    .docker-arena {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .docker-box {
+      background: var(--bg-surface); border: 2px dashed var(--border-strong);
+      border-radius: 13px; padding: 14px; text-align: center;
+      transition: all 300ms ease;
+    }
+    .docker-box.restarting { opacity: 0.35; transform: scale(0.96); border-color: var(--rose); }
+    .file-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      margin: 4px; transition: all 300ms ease;
+    }
+    .file-chip.vanished { opacity: 0.2; text-decoration: line-through; background: var(--rose-light); color: var(--rose); }
+    .file-chip.alive { background: var(--emerald-light); color: var(--emerald); }
+
+    /* Ch10: Live Mini UI Previews */
+    .design-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 15px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+    .design-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .design-preview {
+      height: 112px; background: var(--bg-soft); border-bottom: 1px solid var(--border);
+      display: grid; place-items: center; padding: 12px; position: relative; overflow: hidden;
+    }
+    .design-body { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .uiverse-btn {
+      padding: 9px 20px; border-radius: 999px; border: none; color: #fff; font-weight: 800; font-size: 0.82rem;
+      background: linear-gradient(90deg, #6366f1, #0ea5e9, #10b981);
+      background-size: 200% 100%; transition: background-position 350ms ease, transform 150ms ease;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+    .uiverse-btn:hover { background-position: 100% 0; transform: scale(1.06); }
+    .ba-mini {
+      width: 190px; height: 64px; border-radius: 9px; position: relative; overflow: hidden;
+      border: 1px solid var(--border-strong); user-select: none;
+    }
+    .ba-after {
+      position: absolute; inset: 0; background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #fff; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;
+      font-size: 0.76rem; font-weight: 800;
+    }
+    .ba-before {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 50%;
+      background: #475569; color: #e2e8f0; display: flex; align-items: center; padding-left: 12px;
+      font-size: 0.76rem; font-weight: 800; border-right: 2px solid #fff; overflow: hidden;
+    }
+    .ba-range {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0;
+    }
+
+    /* Ch11: Checklist & Compact Glossary */
+    .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chk-item {
+      display: flex; align-items: center; gap: 9px; padding: 9px 12px;
+      border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--border);
+      font-size: 0.84rem; cursor: pointer;
+    }
+    .chk-item input { width: 16px; height: 16px; accent-color: var(--emerald); }
+    .chk-item.checked span { text-decoration: line-through; color: var(--text-muted); }
+
+    .gloss-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .gloss-card {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 13px;
+    }
+    .gloss-card b { display: block; font-size: 0.86rem; margin-bottom: 3px; }
+    .gloss-card span { font-size: 0.78rem; color: var(--text-sub); }
+
+    /* Search Modal & Toast */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 1500; align-items: flex-start; justify-content: center; padding-top: 10vh;
+      backdrop-filter: blur(3px);
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 92%; max-width: 540px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg);
+    }
+    .modal-in {
+      display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border);
+    }
+    .modal-in input {
+      flex: 1; border: none; background: transparent; color: var(--text-main); font-size: 0.96rem; outline: none;
+    }
+    .modal-list { max-height: 340px; overflow-y: auto; padding: 8px; }
+    .modal-item {
+      display: block; padding: 9px 11px; border-radius: 8px; color: var(--text-main); font-size: 0.86rem;
+    }
+    .modal-item:hover { background: var(--bg-soft); }
+    .modal-item small { display: block; color: var(--text-muted); font-size: 0.76rem; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 200ms ease; z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Wide Screen Utilization */
+    @media (min-width: 1440px) {
+      .gloss-grid { grid-template-columns: repeat(4, 1fr); }
+      .chk-grid { grid-template-columns: repeat(3, 1fr); }
+      #ch-10 .grid-2 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .menu-btn { display: grid; place-items: center; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.open { display: block; }
+      .main { margin-left: 0; max-width: 100%; padding: 20px 16px 80px; }
+      .hero { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .gloss-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .kbd { display: none; }
+      .grid-2, .grid-3, .grid-4, .docker-arena, .chk-grid, .gloss-grid, .win-files { grid-template-columns: 1fr; }
+      .sec { padding: 20px 16px; }
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 1.5rem; }
+    }
+    @media print {
+      .topbar, .sidebar, .backdrop, .done-btn, .copy-btn { display: none !important; }
+      .main { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
+      .sec, .hero { box-shadow: none !important; break-inside: avoid; }
+    }
+  
+
+    /* ==========================================================================
+       v4 Additional Visual Widgets (LLM Token, Context Bucket, Agent Loop, Safety)
+       ========================================================================== */
+    .prob-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.84rem;
+    }
+    .prob-word {
+      min-width: 96px; font-weight: 800; font-family: var(--font-mono);
+      padding: 4px 8px; border-radius: 7px; background: var(--bg-surface); border: 1px solid var(--border);
+      text-align: center;
+    }
+    .prob-track { flex: 1; height: 14px; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border); overflow: hidden; }
+    .prob-fill { height: 100%; border-radius: 999px; transition: width 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .prob-pct { min-width: 46px; text-align: right; font-weight: 800; font-family: var(--font-mono); font-size: 0.8rem; }
+
+    /* Context Window Bucket */
+    .ctx-meter-wrap {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .ctx-bar {
+      height: 24px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border);
+      overflow: hidden; display: flex;
+    }
+    .ctx-seg {
+      height: 100%; transition: width 380ms ease; display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 800; color: #fff; overflow: hidden; white-space: nowrap;
+    }
+
+    /* Agent Tool-Calling Simulator */
+    .agent-sim-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; align-items: stretch;
+    }
+    .perm-gate {
+      background: var(--bg-surface); border: 2px solid var(--amber); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: all 220ms ease;
+    }
+    .perm-gate.idle { border-color: var(--border); opacity: 0.85; }
+    .perm-gate.allowed { border-color: var(--emerald); background: var(--emerald-light); }
+    .perm-gate.denied { border-color: var(--rose); background: var(--rose-light); }
+    .json-pill {
+      background: #0b1120; color: #38bdf8; font-family: var(--font-mono); font-size: 0.76rem;
+      padding: 10px 12px; border-radius: 8px; line-height: 1.5; white-space: pre-wrap;
+    }
+
+    /* Safety Cards */
+    .safety-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid var(--emerald);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .safety-card.warn { border-left-color: var(--amber); }
+    .safety-card.danger { border-left-color: var(--rose); }
+    .safety-card h4 { font-size: 0.92rem; margin-bottom: 4px; }
+    .safety-card p { font-size: 0.82rem; }
+
+    /* MCP USB-C Diagram badge */
+    .usb-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 9px; background: var(--bg-surface); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .agent-sim-grid { grid-template-columns: 1fr; }
+    }
+
+  
+
+    /* ==========================================================================
+       v5 Additional Visuals: GUI Install Wizard & Prompt X-Ray Explorer
+       ========================================================================== */
+    .step-track {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .step-card {
+      background: var(--bg-surface); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 13px 14px; cursor: pointer; transition: all 180ms ease; position: relative;
+    }
+    .step-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .step-card.active {
+      border-color: var(--primary); background: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 8px; font-size: 0.76rem; font-weight: 800;
+      background: var(--primary); color: #fff; margin-bottom: 6px;
+    }
+    .step-card h4 { font-size: 0.9rem; margin-bottom: 3px; }
+    .step-card p { font-size: 0.78rem; color: var(--text-sub); }
+
+    /* Mock GUI IDE / App Screen Map */
+    .ide-mock {
+      background: var(--bg-surface); border: 1.5px solid var(--border-strong);
+      border-radius: 13px; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .ide-topbar {
+      background: var(--bg-code-head); color: #e2e8f0; padding: 7px 14px;
+      font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between;
+    }
+    .ide-body {
+      display: grid; grid-template-columns: 0.7fr 1.1fr 1fr; min-height: 185px;
+    }
+    .ide-pane {
+      padding: 12px 14px; border-right: 1px solid var(--border); cursor: pointer;
+      transition: background 180ms ease, box-shadow 180ms ease; position: relative;
+    }
+    .ide-pane:last-child { border-right: none; }
+    .ide-pane:hover { background: var(--bg-soft); }
+    .ide-pane.active {
+      background: var(--primary-light);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .ide-pane-title {
+      font-size: 0.74rem; font-weight: 800; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ide-tree-item { font-family: var(--font-mono); font-size: 0.76rem; padding: 2px 0; color: var(--text-sub); }
+
+    /* Prompt X-Ray Explorer */
+    .xray-layout {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start;
+    }
+    .xray-chips {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .xray-chip {
+      text-align: left; padding: 11px 13px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--bg-surface);
+      color: var(--text-main); transition: all 160ms ease;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .xray-chip:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .xray-chip.active {
+      border-color: var(--primary); background: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .xray-ico { font-size: 1.35rem; line-height: 1.2; flex-shrink: 0; }
+    .xray-chip b { display: block; font-size: 0.86rem; }
+    .xray-chip span { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    .xray-inspector {
+      background: var(--bg-surface); border: 1.5px solid var(--primary);
+      border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow-sm);
+    }
+    .xray-analogy {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      background: var(--amber-light); color: #b45309; margin-bottom: 10px;
+    }
+    [data-theme="dark"] .xray-analogy { color: var(--amber); }
+    .xray-role-box {
+      background: var(--bg-soft); border-radius: 10px; padding: 11px 13px;
+      margin-top: 12px; font-size: 0.84rem; border: 1px solid var(--border);
+    }
+    .xray-role-box b { color: var(--text-main); }
+
+    @media (max-width: 960px) {
+      .step-track { grid-template-columns: repeat(2, 1fr); }
+      .ide-body { grid-template-columns: 1fr; }
+      .ide-pane { border-right: none; border-bottom: 1px solid var(--border); }
+      .xray-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .step-track, .xray-chips { grid-template-columns: 1fr; }
+    }
+
+  
+
+    /* ==========================================================================
+       v6 Additional Visuals: Install Link Buttons, Traffic Light, Cheatsheet,
+       Emergency Triage, External Keys, O/X Quiz
+       ========================================================================== */
+    .install-hero-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding: 14px 16px; border-radius: 13px; margin-bottom: 14px;
+      background: var(--bg-surface); border: 1.5px solid var(--primary);
+    }
+    .install-link-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 800;
+      background: var(--primary); color: #fff !important; text-decoration: none !important;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+      transition: transform 140ms ease, filter 140ms ease;
+    }
+    .install-link-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .install-link-btn.secondary {
+      background: var(--bg-soft); color: var(--text-main) !important;
+      border: 1px solid var(--border-strong); box-shadow: none;
+    }
+    .install-link-btn.secondary:hover { border-color: var(--primary); color: var(--primary) !important; }
+
+    /* Traffic Light Approval Guide */
+    .traffic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .traffic-card {
+      background: var(--bg-surface); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 15px; position: relative; overflow: hidden;
+    }
+    .traffic-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .traffic-card.green::before { background: var(--emerald); }
+    .traffic-card.yellow::before { background: var(--amber); }
+    .traffic-card.red::before { background: var(--rose); }
+    .traffic-head { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.94rem; margin-bottom: 6px; }
+    .traffic-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .traffic-card.green .traffic-dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .traffic-card.yellow .traffic-dot { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .traffic-card.red .traffic-dot { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+    .traffic-card ul { margin: 6px 0 0; padding-left: 1.1rem; font-size: 0.82rem; color: var(--text-sub); }
+    .traffic-card li { margin-bottom: 3px; }
+
+    /* Follow-up Prompt Cheatsheet Cards */
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cheat-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .cheat-quote {
+      background: var(--bg-soft); border-radius: 9px; padding: 10px 12px;
+      font-size: 0.84rem; color: var(--text-main); font-weight: 600;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* 3-Second Error Triage Visual */
+    .triage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .triage-step {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 13px; padding: 15px;
+    }
+    .triage-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: var(--primary-light); color: var(--primary); margin-bottom: 8px;
+    }
+    .mock-console {
+      background: #0b1120; border-radius: 8px; padding: 8px 10px; margin-top: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem; color: #fb7185; line-height: 1.45;
+    }
+
+    /* External Keys Flow Cards */
+    .ext-key-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .ext-key-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .ext-key-card h4 { font-size: 0.92rem; margin-bottom: 4px; }
+    .ext-key-card p { font-size: 0.8rem; }
+
+    /* Interactive O/X Quiz */
+    .quiz-box {
+      background: var(--bg-surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    }
+    .quiz-progress { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); margin-bottom: 10px; }
+    .quiz-q { font-size: 1.06rem; font-weight: 800; color: var(--text-main); margin-bottom: 14px; }
+    .quiz-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ox-btn {
+      padding: 14px; border-radius: 12px; border: 2px solid var(--border-strong);
+      background: var(--bg-soft); color: var(--text-main); font-size: 1.05rem; font-weight: 900;
+      transition: all 160ms ease;
+    }
+    .ox-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); }
+    .ox-btn.correct { background: var(--emerald-light); border-color: var(--emerald); color: var(--emerald); }
+    .ox-btn.wrong { background: var(--rose-light); border-color: var(--rose); color: var(--rose); }
+    .quiz-explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.86rem;
+      background: var(--bg-soft); border-left: 4px solid var(--primary); display: none;
+    }
+    .quiz-explain.show { display: block; animation: popIn 200ms ease; }
+
+    @media (max-width: 1024px) {
+      .ext-key-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .traffic-grid, .cheat-grid, .triage-grid, .ext-key-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="readProg"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="목차">☰</button>
+      <div class="brand">
+        <span class="brand-icon">AC</span>
+        <span>에이전트 코딩 수업</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="tool-btn" id="wideToggleBtn" type="button" title="사이드바 접기/펼치기">◧ 넓게 보기</button>
+      <button class="tool-btn" id="searchBtn" type="button">🔍 검색 <span class="kbd">Ctrl K</span></button>
+      <button class="tool-btn" id="fsDown" type="button">A-</button>
+      <button class="tool-btn" id="fsUp" type="button">A+</button>
+      <button class="tool-btn" id="themeBtn" type="button">🌙 다크</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span>학습 진도</span>
+        <div class="ring-wrap">
+          <svg width="26" height="26" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="none" stroke="var(--border)" stroke-width="4"/>
+            <circle id="progRing" cx="18" cy="18" r="15" fill="none" stroke="var(--emerald)" stroke-width="4"
+                    stroke-dasharray="94.2" stroke-dashoffset="94.2" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+          </svg>
+          <span id="progText">0/12</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-cat">Part 1 · AI와 에이전트 이해</div>
+        <a class="nav-link active" href="#ch-0" data-ch="ch-0"><span class="nav-dot">0</span>윈도우 최소 준비</a>
+        <a class="nav-link" href="#ch-1" data-ch="ch-1"><span class="nav-dot">1</span>AI와 LLM 원리</a>
+        <a class="nav-link" href="#ch-2" data-ch="ch-2"><span class="nav-dot">2</span>채팅 AI vs 에이전트</a>
+
+        <div class="nav-cat">Part 2 · 설치와 협업</div>
+        <a class="nav-link" href="#ch-3" data-ch="ch-3"><span class="nav-dot">3</span>GUI 앱 바로 설치</a>
+        <a class="nav-link" href="#ch-4" data-ch="ch-4"><span class="nav-dot">4</span>승인 신호등 · 후속 멘트</a>
+        <a class="nav-link" href="#ch-5" data-ch="ch-5"><span class="nav-dot">5</span>2인 X-Ray &amp; 프롬프트</a>
+
+        <div class="nav-cat">Part 3 · 내 서비스 지도</div>
+        <a class="nav-link" href="#ch-6" data-ch="ch-6"><span class="nav-dot">6</span>웹 구조 한눈에</a>
+        <a class="nav-link" href="#ch-7" data-ch="ch-7"><span class="nav-dot">7</span>DB &amp; 하이브리드 저장</a>
+        <a class="nav-link" href="#ch-8" data-ch="ch-8"><span class="nav-dot">8</span>외부 접속 · 키 · 노트북</a>
+
+        <div class="nav-cat">Part 4 · 유지보수 · 마무리</div>
+        <a class="nav-link" href="#ch-9" data-ch="ch-9"><span class="nav-dot">9</span>Docker &amp; Git 세이브</a>
+        <a class="nav-link" href="#ch-10" data-ch="ch-10"><span class="nav-dot">10</span>디자인 오픈소스</a>
+        <a class="nav-link" href="#ch-11" data-ch="ch-11"><span class="nav-dot">11</span>O/X 퀴즈 · 체크 · 사전</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="wrap">
+
+<!-- HERO -->
+        <section class="hero">
+          <div>
+            <div class="badge-row">
+              <span class="tag tag-p">비주얼 실습 가이드</span>
+              <span class="tag">Windows 기준</span>
+              <span class="tag tag-g">인터랙티브 시뮬레이터</span>
+            </div>
+            <h1>AI 에이전트로 만드는<br/>실전 웹 서비스</h1>
+            <p class="hero-lead">
+              긴 설명 대신 <strong>직접 눌러보고 움직이는 그림</strong>으로 전체 구조를 익힙니다.
+            </p>
+            <div class="hero-pills">
+              <div class="mini-stat"><span class="mini-stat-ico">🎯</span><div class="mini-stat-txt"><b>실습 목표</b><span>사람이 챙길 핵심 + 2인 실습</span></div></div>
+              <div class="mini-stat"><span class="mini-stat-ico">⚙️</span><div class="mini-stat-txt"><b>핵심 스택</b><span>Spring · React · Docker</span></div></div>
+              <div class="mini-stat"><span class="mini-stat-ico">💻</span><div class="mini-stat-txt"><b>운영 서버</b><span>노트북 1대 + Cloudflare</span></div></div>
+              <div class="mini-stat"><span class="mini-stat-ico">📋</span><div class="mini-stat-txt"><b>실전 프롬프트</b><span>해부실 + 원클릭 복사</span></div></div>
+            </div>
+          </div>
+
+          <!-- Animated Hero Graphic -->
+          <div class="hero-visual">
+            <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="에이전트 개발 전체 그림">
+              <defs>
+                <linearGradient id="gPrimary" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4f46e5"/>
+                  <stop offset="100%" stop-color="#0ea5e9"/>
+                </linearGradient>
+              </defs>
+              <!-- Animated connection lines -->
+              <path d="M 92 60 C 145 60, 145 115, 190 115" fill="none" stroke="#6366f1" stroke-width="2.5" class="flow-line"/>
+              <path d="M 190 115 C 235 115, 240 60, 290 60" fill="none" stroke="#0ea5e9" stroke-width="2.5" class="flow-line"/>
+              <path d="M 190 115 C 235 115, 240 170, 290 170" fill="none" stroke="#10b981" stroke-width="2.5" class="flow-line"/>
+              <path d="M 92 170 C 145 170, 145 115, 190 115" fill="none" stroke="#f59e0b" stroke-width="2.2" class="flow-line-slow"/>
+
+              <!-- Node: User -->
+              <g class="float-slow">
+                <rect x="14" y="34" width="84" height="52" rx="12" fill="var(--bg-surface)" stroke="#6366f1" stroke-width="2"/>
+                <text x="56" y="57" text-anchor="middle" font-size="16">🧑‍💻</text>
+                <text x="56" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)">의도 전달</text>
+              </g>
+
+              <!-- Node: Prompts -->
+              <g>
+                <rect x="14" y="144" width="84" height="52" rx="12" fill="var(--bg-surface)" stroke="#f59e0b" stroke-width="2"/>
+                <text x="56" y="167" text-anchor="middle" font-size="16">📋</text>
+                <text x="56" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)">/plan 협의</text>
+              </g>
+
+              <!-- Center: AI Agent -->
+              <g>
+                <circle cx="190" cy="115" r="36" fill="url(#gPrimary)" opacity="0.14">
+                  <animate attributeName="r" values="34;42;34" dur="2.6s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="190" cy="115" r="31" fill="url(#gPrimary)"/>
+                <text x="190" y="112" text-anchor="middle" font-size="17" fill="#fff">🤖</text>
+                <text x="190" y="129" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">AI 에이전트</text>
+              </g>
+
+              <!-- Node: Web App -->
+              <g>
+                <rect x="284" y="34" width="84" height="52" rx="12" fill="var(--bg-surface)" stroke="#0ea5e9" stroke-width="2"/>
+                <text x="326" y="57" text-anchor="middle" font-size="16">💻</text>
+                <text x="326" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)">웹·모바일 앱</text>
+              </g>
+
+              <!-- Node: Deploy -->
+              <g>
+                <rect x="284" y="144" width="84" height="52" rx="12" fill="var(--bg-surface)" stroke="#10b981" stroke-width="2"/>
+                <text x="326" y="167" text-anchor="middle" font-size="16">☁️</text>
+                <text x="326" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)">실제 배포</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+        <!-- ================================================================
+             CH 00: Windows Minimum Prep (Human-Centric: 3 Essentials Only)
+             ================================================================ -->
+        <section class="sec reveal" id="ch-0">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 00</span>
+              <h2 class="sec-title">시작 전 윈도우 최소 준비 3가지</h2>
+              <p class="sec-one-liner">설치·명령어는 에이전트가 대신합니다. 사람은 <strong>확장자 · 영어 폴더 · 중단 방법</strong> 3가지만 알면 충분합니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-0" type="button">✓ 완료</button>
+          </div>
+
+          <div class="stage" style="margin-top:0;">
+            <div class="stage-top">
+              <div class="stage-label">🪟 체험: 파일 확장명을 꼭 켜야 하는 이유</div>
+              <label class="switch">
+                <span>파일 확장명 표시</span>
+                <input type="checkbox" id="extToggle" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="win-mock">
+              <div class="win-bar">
+                <span>📁</span>
+                <div class="win-addr">
+                  <span id="winAddrText">C:\dev\my-project</span>
+                  <span class="tag tag-g" style="font-size:0.7rem;padding:2px 8px;">한글·공백 없는 영어 폴더</span>
+                </div>
+              </div>
+              <div class="win-files">
+                <div class="win-file danger" id="fileEnv">
+                  <span class="win-file-ico">🔐</span>
+                  <span class="win-file-name" id="fileEnvName">.env</span>
+                  <span class="win-file-sub" id="fileEnvSub">확장자 숨김 → .txt가 붙어도 모름!</span>
+                </div>
+                <div class="win-file" id="fileYml">
+                  <span class="win-file-ico">🐳</span>
+                  <span class="win-file-name" id="fileYmlName">docker-compose</span>
+                  <span class="win-file-sub" id="fileYmlSub">서버 묶음 설정 파일</span>
+                </div>
+                <div class="win-file safe">
+                  <span class="win-file-ico">📂</span>
+                  <span class="win-file-name">./storage</span>
+                  <span class="win-file-sub">내 프로젝트 안쪽 폴더(상대경로)</span>
+                </div>
+              </div>
+            </div>
+            <div class="caption-bar">
+              <b>설정 위치:</b> 윈도우 파일 탐색기 상단 <b>[보기] → [표시] → [파일 확장명]</b> 체크! (에이전트가 만든 <code>.env</code> 파일을 직접 열어 키를 붙여넣을 때 필수입니다.)
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="vcard">
+              <span class="vcard-ico">🔤</span>
+              <h4>1. 영어 폴더 하나 만들기</h4>
+              <p>바탕화면 대신 <code>C:\dev\my-project</code>처럼 한글·띄어쓰기 없는 폴더를 미리 만듭니다.</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">📍</span>
+              <h4>2. 상대경로 <code>./</code> 이해</h4>
+              <p>"지금 열어둔 프로젝트 폴더 바로 안쪽"을 뜻합니다. PC를 옮겨도 그대로 동작합니다.</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">🛑</span>
+              <h4>3. 멈추고 싶을 땐 Stop / Ctrl+C</h4>
+              <p>에이전트가 엉뚱한 작업을 하면 앱의 <b>[중지(■)]</b> 버튼이나 <code>Ctrl+C</code>로 언제든 멈춥니다.</p>
+            </div>
+          </div>
+        </section>
+<section class="sec reveal" id="ch-1">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 01</span>
+              <h2 class="sec-title">AI와 LLM이란 무엇인가?</h2>
+              <p class="sec-one-liner">마법이 아닙니다. 방대한 글을 학습해 <strong>가장 자연스러운 다음 조각(토큰)</strong>을 예측하는 언어 엔진입니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-1" type="button">✓ 완료</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="vcard">
+              <span class="vcard-ico">🧩</span>
+              <h4>토큰 (Token)</h4>
+              <p>AI가 글과 코드를 읽고 계산하는 최소 조각(단어·글자 단위)</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">🧠</span>
+              <h4>컨텍스트 윈도우</h4>
+              <p>AI가 한 번의 대화에서 기억할 수 있는 <b>작업 책상 크기</b></p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">🌫️</span>
+              <h4>환각 (Hallucination)</h4>
+              <p>모르는 정보도 그럴듯한 다음 단어로 이어 쓰려다 생기는 착각</p>
+            </div>
+          </div>
+
+          <!-- Interactive 1: Next Token Prediction -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🎲 체험 1. LLM이 문장을 만드는 원리 (확률 예측)</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="tokPromptBtns">
+                <button class="btn-o active" data-tp="rain" type="button">"비가 오면 ___"</button>
+                <button class="btn-o" data-tp="code" type="button">"로그인 버튼 클릭 시 ___"</button>
+                <button class="btn-o" data-tp="vague" type="button">"홈페이지 만들어줘 ___"</button>
+              </div>
+            </div>
+
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:16px;">
+              <div style="font-size:0.9rem;font-weight:800;margin-bottom:12px;">
+                입력 문맥: <span id="tokInputTxt" style="color:var(--primary);">"내일 비가 많이 오면 집에서 나갈 때 ___"</span>
+              </div>
+              <div id="tokBars"></div>
+            </div>
+            <div class="caption-bar" id="tokCaption">
+              <b>핵심 원리:</b> 앞 문맥이 구체적일수록 정답 확률이 90% 가까이 집중됩니다. 반대로 문맥이 애매하면 AI가 확률이 비슷한 여러 방향 중 아무거나 찍게 됩니다.
+            </div>
+          </div>
+
+          <!-- Interactive 2: Context Window Bucket -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🧺 체험 2. 컨텍스트 윈도우(기억 용량)가 차오르는 모습</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn-o" id="ctxAddPrompt" type="button">+ 프롬프트 입력</button>
+                <button class="btn-o" id="ctxAddFiles" type="button">+ 코드 파일 10개 읽기</button>
+                <button class="btn-o" id="ctxAddLogs" type="button">+ 긴 에러 로그 붙여넣기</button>
+                <button class="btn-p" id="ctxResetBtn" type="button">🔄 새 세션 정리</button>
+              </div>
+            </div>
+
+            <div class="ctx-meter-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:800;margin-bottom:8px;">
+                <span>현재 대화 기억 공간 (Context Window)</span>
+                <span id="ctxPctLabel" style="color:var(--emerald);">18% (쾌적함)</span>
+              </div>
+              <div class="ctx-bar">
+                <div class="ctx-seg" id="ctxSegSys" style="width:18%;background:#6366f1;">기본 규칙</div>
+                <div class="ctx-seg" id="ctxSegChat" style="width:0%;background:#0ea5e9;"></div>
+                <div class="ctx-seg" id="ctxSegCode" style="width:0%;background:#10b981;"></div>
+                <div class="ctx-seg" id="ctxSegLog" style="width:0%;background:#f59e0b;"></div>
+              </div>
+            </div>
+            <div class="caption-bar" id="ctxCaption">
+              대화가 길어져 80%를 넘기면 앞부분 지시를 잊거나 엉뚱한 코드를 짤 수 있습니다. 이때 <code>/usage</code>로 확인하고 새 세션을 여는 것이 실무 요령입니다.
+            </div>
+          </div>
+        </section>
+<section class="sec reveal" id="ch-2">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 02</span>
+              <h2 class="sec-title">채팅형 AI vs AI 에이전트: 내 PC를 조작하는 원리</h2>
+              <p class="sec-one-liner">LLM(두뇌)에 <strong>도구(손발)</strong>와 <strong>실행·확인 루프</strong>를 달아주면 내 컴퓨터에서 직접 코딩하고 설정합니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-2" type="button">✓ 완료</button>
+          </div>
+
+          <!-- Visual Comparison: Chat LLM vs Agent -->
+          <div class="grid-2">
+            <div class="stage" style="margin-top:0;">
+              <div class="stage-top" style="margin-bottom:10px;">
+                <div class="stage-label">💬 채팅형 LLM (뇌만 있는 구조)</div>
+                <span class="tag">웹 채팅창</span>
+              </div>
+              <div class="svg-box">
+                <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 105 55 L 265 55" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+                  <path d="M 265 85 L 105 85" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+
+                  <rect x="12" y="34" width="94" height="72" rx="11" fill="var(--bg-soft)" stroke="#64748b" stroke-width="1.8"/>
+                  <text x="59" y="64" text-anchor="middle" font-size="18">🧑‍💻</text>
+                  <text x="59" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-main)">사람</text>
+                  <text x="59" y="98" text-anchor="middle" font-size="9" fill="var(--rose)">직접 복사·실행</text>
+
+                  <rect x="268" y="34" width="100" height="72" rx="11" fill="var(--bg-soft)" stroke="#6366f1" stroke-width="1.8"/>
+                  <text x="318" y="64" text-anchor="middle" font-size="18">🧠</text>
+                  <text x="318" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-main)">LLM 두뇌</text>
+                  <text x="318" y="98" text-anchor="middle" font-size="9" fill="var(--text-muted)">글로만 답변</text>
+
+                  <text x="186" y="48" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">질문 입력</text>
+                  <text x="186" y="102" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">텍스트 코드 출력</text>
+                </svg>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+                <span class="tag">📋 복붙 필요</span>
+                <span class="tag">🚫 내 폴더 못 봄</span>
+                <span class="tag">🚫 에러 직접 복사</span>
+              </div>
+            </div>
+
+            <div class="stage" style="margin-top:0;border-color:var(--primary);">
+              <div class="stage-top" style="margin-bottom:10px;">
+                <div class="stage-label">🤖 AI 에이전트 (뇌 + 손발 + 반복 루프)</div>
+                <span class="tag tag-p">Codex · Antigravity · Claude</span>
+              </div>
+              <div class="svg-box">
+                <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 102 68 L 146 68" stroke="#4f46e5" stroke-width="2.4" class="flow-line"/>
+                  <path d="M 234 54 L 274 34" stroke="#0ea5e9" stroke-width="2.2" class="flow-line"/>
+                  <path d="M 234 70 L 274 70" stroke="#10b981" stroke-width="2.2" class="flow-line"/>
+                  <path d="M 234 86 L 274 106" stroke="#f59e0b" stroke-width="2.2" class="flow-line"/>
+
+                  <rect x="10" y="34" width="92" height="68" rx="11" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="56" y="62" text-anchor="middle" font-size="18">🧠</text>
+                  <text x="56" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-main)">LLM 두뇌</text>
+                  <text x="56" y="95" text-anchor="middle" font-size="9" fill="var(--primary)">도구 호출 결정</text>
+
+                  <rect x="148" y="30" width="86" height="76" rx="11" fill="var(--cyan-light)" stroke="var(--cyan)" stroke-width="2"/>
+                  <text x="191" y="59" text-anchor="middle" font-size="17">🦾</text>
+                  <text x="191" y="78" text-anchor="middle" font-size="10" font-weight="800" fill="var(--text-main)">로컬 CLI</text>
+                  <text x="191" y="93" text-anchor="middle" font-size="8.8" fill="var(--text-sub)">권한 승인 실행</text>
+
+                  <rect x="276" y="14" width="96" height="32" rx="8" fill="var(--bg-surface)" stroke="#0ea5e9" stroke-width="1.6"/>
+                  <text x="324" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-main)">📂 파일 읽기/쓰기</text>
+
+                  <rect x="276" y="54" width="96" height="32" rx="8" fill="var(--bg-surface)" stroke="#10b981" stroke-width="1.6"/>
+                  <text x="324" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-main)">💻 터미널 실행</text>
+
+                  <rect x="276" y="94" width="96" height="32" rx="8" fill="var(--bg-surface)" stroke="#f59e0b" stroke-width="1.6"/>
+                  <text x="324" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-main)">🔌 MCP · DB/웹</text>
+                </svg>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+                <span class="tag tag-p">⚡ 직접 파일 수정</span>
+                <span class="tag tag-g">🔁 에러 자동 수정</span>
+                <span class="tag tag-a">🛡️ 승인 후 실행</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Tool-Calling & Permission Gate Simulator -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🦾 체험: 에이전트가 내 윈도우 PC를 대신 조작하는 5단계</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn-p" id="agNextBtn" type="button">▶ 다음 단계 실행</button>
+                <button class="btn-o" id="agResetBtn" type="button">초기화</button>
+              </div>
+            </div>
+
+            <div class="agent-sim-grid">
+              <div>
+                <div class="svg-box" style="margin-bottom:10px;">
+                  <svg viewBox="0 0 560 115" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="106" y1="56" x2="148" y2="56" stroke="#6366f1" stroke-width="2.2" class="flow-line"/>
+                    <line x1="252" y1="56" x2="294" y2="56" stroke="#0ea5e9" stroke-width="2.2" class="flow-line"/>
+                    <line x1="398" y1="56" x2="440" y2="56" stroke="#10b981" stroke-width="2.2" class="flow-line"/>
+
+                    <g class="node-btn" id="agN0"><rect x="8" y="22" width="98" height="68" rx="11" fill="var(--bg-soft)" stroke="#64748b" stroke-width="1.8"/><text x="57" y="51" text-anchor="middle" font-size="16">🧑‍💻</text><text x="57" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-main)">1. 지시</text></g>
+                    <g class="node-btn" id="agN1"><rect x="150" y="22" width="102" height="68" rx="11" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="1.8"/><text x="201" y="51" text-anchor="middle" font-size="16">🧠</text><text x="201" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-main)">2. 도구 호출</text></g>
+                    <g class="node-btn" id="agN2"><rect x="296" y="22" width="102" height="68" rx="11" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.8"/><text x="347" y="51" text-anchor="middle" font-size="16">🛡️</text><text x="347" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-main)">3. 승인·실행</text></g>
+                    <g class="node-btn" id="agN3"><rect x="442" y="22" width="108" height="68" rx="11" fill="var(--emerald-light)" stroke="var(--emerald)" stroke-width="1.8"/><text x="496" y="51" text-anchor="middle" font-size="16">🔁</text><text x="496" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-main)">4. 검증·수정</text></g>
+                  </svg>
+                </div>
+                <div class="json-pill" id="agCodeLog">// [▶ 다음 단계 실행]을 누르면 LLM과 내 윈도우 PC가 주고받는 실제 신호가 표시됩니다.</div>
+              </div>
+
+              <!-- Interactive Permission Gate -->
+              <div class="perm-gate idle" id="permGate">
+                <div>
+                  <div style="font-size:0.78rem;font-weight:800;color:var(--amber);margin-bottom:4px;" id="permBadge">🛡️ 로컬 에이전트 승인 대기창</div>
+                  <div style="font-size:0.86rem;font-weight:800;margin-bottom:6px;" id="permTitle">실행 대기 중</div>
+                  <p style="font-size:0.8rem;" id="permDesc">LLM은 클라우드에 있어서 내 PC를 직접 만질 수 없습니다. 내 PC에 설치된 <b>로컬 에이전트 프로그램</b>이 대신 실행하되, 중요한 작업 전에는 반드시 사용자에게 허락을 구합니다.</p>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn-p" id="permAllowBtn" type="button" style="flex:1;background:var(--emerald);" disabled>✅ 허용 (Allow)</button>
+                  <button class="btn-o" id="permDenyBtn" type="button" style="flex:1;border-color:var(--rose);color:var(--rose);" disabled>❌ 거절 (Deny)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MCP & Project Rules (Memory) -->
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="vcard">
+              <span class="vcard-ico">🔌</span>
+              <h4>MCP (Model Context Protocol)</h4>
+              <p style="margin-bottom:10px;">AI 에이전트용 <b>USB-C 표준 포트</b>입니다. 한 번만 꽂아두면 외부 도구를 바로 다룹니다.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="usb-badge">🐘 DB 조회</span>
+                <span class="usb-badge">🐙 GitHub PR</span>
+                <span class="usb-badge">🌐 브라우저 테스트</span>
+                <span class="usb-badge">📁 Google Drive</span>
+              </div>
+            </div>
+
+            <div class="vcard">
+              <span class="vcard-ico">📘</span>
+              <h4>프로젝트 규칙 파일 (에이전트 기억장)</h4>
+              <p style="margin-bottom:10px;">프로젝트 최상단에 규칙 문서를 두면, 새 세션을 열어도 에이전트가 우리 규칙을 자동으로 읽습니다.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="usb-badge"><code>AGENTS.md</code></span>
+                <span class="usb-badge"><code>GEMINI.md</code></span>
+                <span class="usb-badge"><code>CLAUDE.md</code></span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ================================================================
+             CH 03: Easy GUI App Install Guide (Direct Clickable Links!)
+             ================================================================ -->
+        <section class="sec reveal" id="ch-3">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 03</span>
+              <h2 class="sec-title">Codex · Antigravity 쉬운 설치 (GUI 앱)</h2>
+              <p class="sec-one-liner">까만 터미널 설치 없이, 아래 <strong>공식 다운로드 버튼</strong>을 눌러 일반 프로그램처럼 설치합니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-3" type="button">✓ 완료</button>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="inst-ag" type="button">🌌 Google Antigravity (추천 · GUI 작업장)</button>
+            <button class="tab-btn" data-tab="inst-cdx" type="button">⚡ OpenAI Codex (ChatGPT 데스크톱 앱)</button>
+          </div>
+
+          <!-- Antigravity GUI Install -->
+          <div class="tab-pane active" id="inst-ag">
+            <div class="install-hero-bar">
+              <div>
+                <b style="font-size:0.98rem;">🌌 Google Antigravity 공식 다운로드</b>
+                <p style="font-size:0.82rem;margin-top:2px;">Windows <b>x64</b> 설치 파일(.exe)을 받아 더블클릭으로 설치합니다.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="install-link-btn" href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">⬇️ Antigravity 다운로드 페이지 열기 ↗</a>
+              </div>
+            </div>
+
+            <div class="step-track" data-step-group="ag">
+              <div class="step-card active" data-step-idx="0">
+                <span class="step-badge">1</span>
+                <h4>Windows x64 받기</h4>
+                <p>위 버튼 클릭 → Windows <b>x64</b> 설치 파일 다운로드</p>
+              </div>
+              <div class="step-card" data-step-idx="1">
+                <span class="step-badge">2</span>
+                <h4>설치 &amp; 구글 로그인</h4>
+                <p><code>.exe</code> 실행 설치 → <b>Continue with Google</b> 로그인</p>
+              </div>
+              <div class="step-card" data-step-idx="2">
+                <span class="step-badge">3</span>
+                <h4>영어 폴더 열기</h4>
+                <p><b>Open Folder</b> → <code>C:\dev\내프로젝트</code> 선택 → 신뢰 허용</p>
+              </div>
+              <div class="step-card" data-step-idx="3">
+                <span class="step-badge">4</span>
+                <h4>프롬프트 붙여넣기</h4>
+                <p>오른쪽 채팅창에 Ch 05 프롬프트 붙여넣고 시작!</p>
+              </div>
+            </div>
+            <div class="caption-bar" id="agStepCaption">
+              <b>💡 1단계 팁 (x64 vs ARM64):</b> 일반 윈도우 PC의 95%는 <b>x64</b>입니다. 시작 버튼 우클릭 → [시스템] → 시스템 종류에 ARM 글자가 없으면 <b>x64</b>를 받으세요.
+            </div>
+          </div>
+
+          <!-- Codex GUI Install -->
+          <div class="tab-pane" id="inst-cdx">
+            <div class="install-hero-bar">
+              <div>
+                <b style="font-size:0.98rem;">⚡ OpenAI Codex (ChatGPT Windows 앱)</b>
+                <p style="font-size:0.82rem;margin-top:2px;">ChatGPT 데스크톱 앱을 설치하면 터미널 없이 앱 안에서 Codex를 바로 쓸 수 있습니다.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="install-link-btn" href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">⬇️ ChatGPT 데스크톱 앱 다운로드 ↗</a>
+                <a class="install-link-btn secondary" href="https://openai.com/codex" target="_blank" rel="noopener noreferrer">🌐 Codex 공식 안내 ↗</a>
+              </div>
+            </div>
+
+            <div class="step-track" data-step-group="cdx">
+              <div class="step-card active" data-step-idx="0">
+                <span class="step-badge">1</span>
+                <h4>앱 설치하기</h4>
+                <p>위 버튼(또는 Microsoft Store)에서 <b>ChatGPT</b> 앱 설치</p>
+              </div>
+              <div class="step-card" data-step-idx="1">
+                <span class="step-badge">2</span>
+                <h4>로그인 → Codex 전환</h4>
+                <p>ChatGPT 계정 로그인 → 메뉴에서 <b>Codex</b> 화면 선택</p>
+              </div>
+              <div class="step-card" data-step-idx="2">
+                <span class="step-badge">3</span>
+                <h4>작업 폴더 연결</h4>
+                <p><b>New chat</b> 클릭 → 내 영어 폴더(<code>C:\dev\내프로젝트</code>) 지정</p>
+              </div>
+              <div class="step-card" data-step-idx="3">
+                <span class="step-badge">4</span>
+                <h4>프롬프트 실행 &amp; 승인</h4>
+                <p>Ch 05 프롬프트 입력 후, 파일 생성·실행 요청을 확인하고 승인</p>
+              </div>
+            </div>
+            <div class="caption-bar" id="cdxStepCaption">
+              <b>💡 1단계 팁:</b> 터미널 세팅 없이 스토어/공식 링크에서 데스크톱 앱만 설치하면 바로 GUI 화면으로 Codex 에이전트를 사용할 수 있습니다.
+            </div>
+          </div>
+
+          <!-- Interactive GUI Screen Map -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🖥️ 설치 후 처음 보는 화면 지도 (각 구역을 클릭해 보세요)</div>
+              <span class="tag tag-p">Antigravity · Codex 공통 구조</span>
+            </div>
+            <div class="ide-mock">
+              <div class="ide-topbar">
+                <span>🟢 C:\dev\my-project — AI 에이전트 작업장</span>
+                <span style="font-size:0.72rem;color:#94a3b8;">구획 클릭 시 설명 표시</span>
+              </div>
+              <div class="ide-body">
+                <div class="ide-pane active" data-ide-zone="files">
+                  <div class="ide-pane-title"><span>1. 폴더 목록</span><span>📁</span></div>
+                  <div class="ide-tree-item">📂 backend/</div>
+                  <div class="ide-tree-item">📂 frontend/</div>
+                  <div class="ide-tree-item">📂 storage/</div>
+                  <div class="ide-tree-item">📄 docker-compose.yml</div>
+                  <div class="ide-tree-item">🔐 .env</div>
+                </div>
+                <div class="ide-pane" data-ide-zone="editor">
+                  <div class="ide-pane-title"><span>2. 파일 미리보기 / 변경점</span><span>📝</span></div>
+                  <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-sub);line-height:1.6;">
+                    <div style="background:var(--emerald-light);padding:2px 6px;border-radius:4px;margin-bottom:3px;">+ 새 기능 코드가 초록색으로 추가됨</div>
+                    <div style="background:var(--rose-light);padding:2px 6px;border-radius:4px;">- 지워질 코드는 빨간색으로 표시됨</div>
+                  </div>
+                </div>
+                <div class="ide-pane" data-ide-zone="chat">
+                  <div class="ide-pane-title"><span>3. AI 에이전트 채팅창</span><span>🤖</span></div>
+                  <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:0.76rem;margin-bottom:8px;">
+                    "여기에 Ch 05 프롬프트를 복사·붙여넣기 하세요!"
+                  </div>
+                  <div style="display:flex;gap:5px;">
+                    <span class="tag tag-p" style="font-size:0.68rem;">/plan</span>
+                    <span class="tag tag-g" style="font-size:0.68rem;">✅ 승인 버튼</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="caption-bar" id="ideZoneMsg">
+              <b>1. 폴더 목록 (왼쪽):</b> 내 윈도우 탐색기 폴더와 똑같습니다. AI가 파일을 새로 만들면 여기에 실시간으로 파일이 생깁니다.
+            </div>
+          </div>
+        </section>
+        <!-- ================================================================
+             CH 04: Agent Collaboration, Approval Traffic Light, Cheatsheet & Triage
+             ================================================================ -->
+        <section class="sec reveal" id="ch-4">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 04</span>
+              <h2 class="sec-title">협업 원칙 · 승인 신호등 · 후속 지시 치트시트</h2>
+              <p class="sec-one-liner">에이전트가 대신 설치하고 코딩할수록, 사람은 <strong>방향 결정 · 승인 판단 · 결과 확인</strong>에 집중합니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-4" type="button">✓ 완료</button>
+          </div>
+
+          <!-- Workflow Loop + Slash Commands -->
+          <div class="stage" style="margin-top:0;">
+            <div class="stage-top">
+              <div class="stage-label">🔄 에이전트 작업 루프 (명령어 클릭)</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-o active" data-cmd-info="plan" type="button">/plan</button>
+                <button class="btn-o" data-cmd-info="resume" type="button">/resume</button>
+                <button class="btn-o" data-cmd-info="usage" type="button">/usage</button>
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 820 130" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 150 52 L 222 52" stroke="#6366f1" stroke-width="2.5" class="flow-line"/>
+                <path d="M 378 52 L 450 52" stroke="#0ea5e9" stroke-width="2.5" class="flow-line"/>
+                <path d="M 606 52 L 668 52" stroke="#10b981" stroke-width="2.5" class="flow-line"/>
+                <path d="M 528 84 L 528 112 L 300 112 L 300 84" fill="none" stroke="#f59e0b" stroke-width="2" class="flow-line-slow"/>
+
+                <g>
+                  <rect x="12" y="20" width="138" height="64" rx="12" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="81" y="47" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-main)">1. 의도 전달</text>
+                  <text x="81" y="66" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">~싶어 (O) / ~해줘 (X)</text>
+                </g>
+                <g>
+                  <rect x="224" y="20" width="154" height="64" rx="12" fill="var(--cyan-light)" stroke="var(--cyan)" stroke-width="2"/>
+                  <text x="301" y="47" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-main)">2. /plan 설계</text>
+                  <text x="301" y="66" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">선택지 제안·확정</text>
+                </g>
+                <g>
+                  <rect x="452" y="20" width="154" height="64" rx="12" fill="var(--emerald-light)" stroke="var(--emerald)" stroke-width="2"/>
+                  <text x="529" y="47" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-main)">3. 승인 &amp; 확인</text>
+                  <text x="529" y="66" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">화면 확인 · 피드백</text>
+                </g>
+                <g>
+                  <rect x="670" y="20" width="138" height="64" rx="12" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="2"/>
+                  <text x="739" y="47" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-main)">4. 세이브포인트</text>
+                  <text x="739" y="66" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">Git 저장 · /usage</text>
+                </g>
+                <text x="414" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">안 맞으면 다시 /plan 으로 방향 조정</text>
+              </svg>
+            </div>
+            <div class="caption-bar" id="cmdInfoBox">
+              <b>/plan</b> — 바로 코드를 생성하지 않고, 먼저 설계안과 선택지를 받아 합의한 뒤 진행합니다.
+            </div>
+          </div>
+
+          <!-- Approval Traffic Light -->
+          <div class="stage">
+            <div class="stage-top" style="margin-bottom:10px;">
+              <div class="stage-label">🚦 권한 승인 신호등 — "이거 허용 눌러도 되나요?"</div>
+              <span class="tag tag-g">큰 작업 전엔 "Git 커밋해 줘"</span>
+            </div>
+            <div class="traffic-grid">
+              <div class="traffic-card green">
+                <div class="traffic-head"><span class="traffic-dot"></span>초록불 · 바로 허용 OK</div>
+                <ul>
+                  <li>프로젝트 폴더 안 파일 생성·수정</li>
+                  <li>필요한 라이브러리·패키지 설치</li>
+                  <li>로컬 서버 실행 및 테스트 확인</li>
+                </ul>
+              </div>
+              <div class="traffic-card yellow">
+                <div class="traffic-head"><span class="traffic-dot"></span>노란불 · 내용 한 번 보고 허용</div>
+                <ul>
+                  <li>여러 파일을 한꺼번에 크게 바꿀 때</li>
+                  <li>DB 테이블 구조를 변경할 때</li>
+                  <li>자동 승인 모드(무조건 허용) 켜기 전</li>
+                </ul>
+              </div>
+              <div class="traffic-card red">
+                <div class="traffic-head"><span class="traffic-dot"></span>빨간불 · 멈추고 이유 먼저 질문</div>
+                <ul>
+                  <li>폴더 전체 삭제 (<code>rm -rf</code>, <code>del /s</code>)</li>
+                  <li>DB 통째로 초기화 (<code>DROP TABLE</code>)</li>
+                  <li><code>.env</code> 비밀키를 외부에 출력·전송</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Follow-up Prompt Cheatsheet -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">💬 첫 프롬프트 이후 — 상황별 후속 멘트 치트시트 (복사해서 사용)</div>
+            </div>
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <b style="font-size:0.88rem;">① 계획 확정 &amp; 단계별 진행</b>
+                    <button class="btn-o" data-copy="cheat1" type="button" style="padding:3px 9px;font-size:0.74rem;">📋 복사</button>
+                  </div>
+                  <div class="cheat-quote" id="cheat1">제안해 준 선택지 중 1번 안으로 확정할게. 한 번에 다 만들지 말고 Phase 1(기본 구조와 화면)부터 먼저 구현하고 내가 확인할 수 있게 실행해 줘.</div>
+                </div>
+              </div>
+              <div class="cheat-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <b style="font-size:0.88rem;">② 화면·모바일 디자인 다듬기</b>
+                    <button class="btn-o" data-copy="cheat2" type="button" style="padding:3px 9px;font-size:0.74rem;">📋 복사</button>
+                  </div>
+                  <div class="cheat-quote" id="cheat2">모바일 화면 크기에서 버튼과 글자가 겹쳐 보여. 첨부한 스크린샷 참고해서 여백을 넓히고 세로 화면에서도 깔끔하게 보이도록 수정해 줘.</div>
+                </div>
+              </div>
+              <div class="cheat-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <b style="font-size:0.88rem;">③ 에러 발생 시 원인 요청</b>
+                    <button class="btn-o" data-copy="cheat3" type="button" style="padding:3px 9px;font-size:0.74rem;">📋 복사</button>
+                  </div>
+                  <div class="cheat-quote" id="cheat3">방금 [과제 업로드 버튼]을 눌렀는데 아래 에러가 떴어. 비전공자도 이해할 수 있게 원인을 한 줄로 설명하고 수정해 줘. (아래 에러 복사)</div>
+                </div>
+              </div>
+              <div class="cheat-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <b style="font-size:0.88rem;">④ 세이브포인트 저장 / 되돌리기</b>
+                    <button class="btn-o" data-copy="cheat4" type="button" style="padding:3px 9px;font-size:0.74rem;">📋 복사</button>
+                  </div>
+                  <div class="cheat-quote" id="cheat4">지금 상태 아주 잘 동작해! 여기까지 중간 저장(Git 커밋)해 줘. (※ 망가졌을 땐: "방금 수정한 뒤 화면이 안 나와. 직전 정상 커밋으로 되돌려 줘.")</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Second Error Triage Visual -->
+          <div class="stage">
+            <div class="stage-top" style="margin-bottom:10px;">
+              <div class="stage-label">🩺 결과물 확인 &amp; 에러 전달 3초 응급처치</div>
+            </div>
+            <div class="triage-grid">
+              <div class="triage-step">
+                <span class="triage-num">STEP 1 · 직접 열어보기</span>
+                <h4 style="font-size:0.92rem;margin-bottom:4px;">브라우저로 화면 확인</h4>
+                <p style="font-size:0.8rem;">에이전트가 알려준 주소(예: <code>localhost:5173</code>)를 크롬에서 열고 버튼·업로드를 직접 눌러봅니다.</p>
+              </div>
+              <div class="triage-step">
+                <span class="triage-num">STEP 2 · 모바일 크기 점검</span>
+                <h4 style="font-size:0.92rem;margin-bottom:4px;">F12 → 📱 모바일 아이콘</h4>
+                <p style="font-size:0.8rem;">키보드 <code>F12</code>를 누르고 스마트폰 모양 아이콘을 켜면, 내 PC에서도 아이폰·갤럭시 화면을 바로 검사합니다.</p>
+              </div>
+              <div class="triage-step">
+                <span class="triage-num">STEP 3 · 빨간 줄 그대로 전달</span>
+                <h4 style="font-size:0.92rem;margin-bottom:4px;">Console 에러 복사 or 캡처</h4>
+                <div class="mock-console">❌ TypeError: Failed to fetch<br/>at uploadFile (App.tsx:42)</div>
+                <p style="font-size:0.78rem;margin-top:6px;">해석하려 하지 말고 <b>화면 캡처</b> 또는 <b>빨간 문구 복사</b>해서 채팅창에 던지세요.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ================================================================
+             CH 05: 2-Student Unified Project X-Ray & Verbatim Prompts
+             ================================================================ -->
+        <section class="sec reveal" id="ch-5">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 05</span>
+              <h2 class="sec-title" id="projMainTitle">내 프로젝트 해부실 &amp; 실전 프롬프트</h2>
+              <p class="sec-one-liner" id="projMainSub">수강생 2명의 맞춤 프로젝트를 전환하며, 각 기술이 내 홈페이지에서 무슨 역할을 하는지 쉽게 확인하세요.</p>
+            </div>
+            <button class="done-btn" data-done="ch-5" type="button">✓ 완료</button>
+          </div>
+
+          <!-- Unified Project Switcher -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="xrayStudentTabs">
+            <button class="btn-p" data-xstu="academy" type="button">🎓 프로젝트 A · 학원 과제 비교 플랫폼</button>
+            <button class="btn-o" data-xstu="biz" type="button">🏪 프로젝트 B · 사업장 소개 · 전후사진 · 예약</button>
+          </div>
+
+          <!-- Dynamic 4-Pillar Blueprint (Syncs with selected student!) -->
+          <div class="grid-4" id="projPillars" style="margin-bottom:16px;"></div>
+
+          <!-- Interactive Prompt X-Ray -->
+          <div class="stage" style="margin-top:0;margin-bottom:18px;border-color:var(--primary);">
+            <div class="stage-top">
+              <div class="stage-label">🔍 프롬프트 X-Ray 해부실 (각 카드를 클릭하면 일상 비유로 설명해 줍니다)</div>
+            </div>
+            <div class="xray-layout">
+              <div class="xray-chips" id="xrayChips"></div>
+              <div class="xray-inspector" id="xrayInspector"></div>
+            </div>
+          </div>
+
+          <!-- Verbatim Prompt Copy Area -->
+          <div class="tabs" id="promptTabsBar">
+            <button class="tab-btn active" data-tab="p-opt-a" type="button">📌 학원 A · 협의·제안 우선형</button>
+            <button class="tab-btn" data-tab="p-opt-b" type="button">⚡ 학원 B · 자율 설계·즉시 실행형</button>
+            <button class="tab-btn" data-tab="p-opt-c" type="button">🏪 사업장 · 전후사진·예약 프롬프트</button>
+          </div>
+
+          <div class="tab-pane active" id="p-opt-a">
+            <div class="code-box">
+              <div class="code-head">
+                <div class="code-title"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span>Option_A_협의_제안_우선형.md</div>
+                <button class="copy-btn" data-copy="promptA" type="button">📋 원문 복사</button>
+              </div>
+              <pre id="promptA">아래 **[필수 고정 사항]**만 엄격히 준수하고, 그 외의 모든 영역은 네 판단으로 더 뛰어나고 지속 가능한 상업용 구조와 UX를 자유롭게 제안해줘. 내가 적은 아이디어는 참고용일 뿐 확정이 아니므로, 더 좋은 방법이 있다면 과감히 대체하거나 개선안을 제시해도 좋다.
+
+## 1. 필수 고정 사항 (MUST)
+- **서비스 목적:** 학원 소개 + 과제 메뉴(대메뉴 > 다양한 과제 종류의 중메뉴) + 출제형 과제 제출·비교 플랫폼.
+- **핵심 도메인 요구:**
+  1. 강사가 과제를 출제하고, 학생이 다중 파일을 업로드해 제출한다.
+  2. 제출된 과제는 다른 학생들과 서로 비교할 수 있도록 공개된다(단, 상업용 운영 관점의 보안·공개 범위 제어 고려).
+  3. **강사 공식 피드백**과 **일반 댓글**은 데이터 구조와 UI 모두에서 명확히 분리한다.
+  4. PDF, DOCX, PPTX, 이미지 등 다양한 문서를 **다운로드 없이 웹 화면에서 즉시 열람**할 수 있어야 한다.
+- **디바이스 지원:** 데스크톱뿐만 아니라 **모바일 환경에서도 완벽하게 사용 가능**해야 한다(반응형 UI, 모바일 터치 기반 문서 열람·과제 비교·파일 업로드 UX 필수 고려).
+- **기술 스택 및 인프라:**
+  - Backend: Spring Boot
+  - Frontend: React + Vite (TypeScript)
+  - DB / Cache / Storage: PostgreSQL, Redis, MinIO
+  - Infra: **단일 노트북 서버** 기반 Docker Compose + Gabia 도메인 + Cloudflare Tunnel (`.env`에 키/토큰 입력해 연결)
+- **MinIO 저장 규칙:** 파일이 Docker 컨테이너 내부 볼륨이 아니라 **현재 프로젝트 폴더 하위의 전용 디렉터리**에 실제 저장되도록 구성한다(폴더명은 적절히 지정하되, 코드·설정에 절대경로 하드코딩 금지, `.env` 변수화).
+- **디스크 용량 대응(하이브리드 스토리지 & 폴백):**
+  - 노트북 한 대로 장기 운영하므로 로컬 디스크 고갈을 방지하는 구조가 필수다.
+  - **MinIO(로컬 고속 저장)**를 기본으로 사용하되, **주기적 배치 작업**으로 오래되거나 용량이 큰 파일을 **Google Drive(Google Drive API 또는 Windows용 Google Drive 연동)**로 백업·이관하고 로컬 공간을 확보한다.
+  - 로컬(MinIO)에서 정리된 오래된 파일을 사용자가 열람하려 할 때도 끊김 없이 볼 수 있도록 **Google Drive에서 파일을 가져오는 폴백(Fallback) 연동**을 지원해야 한다(파일명/키를 고유 ID 기반으로 관리하는 등 안정적 조회 전략 포함).
+- **품질 기준:** 단기 데모가 아닌 **장기 운영·유지보수가 가능한 상업용 아키텍처**(DB 마이그레이션, 파일/보안 검증, 확장성, 단일 노트북 리소스 최적화 포함).
+
+## 2. 참고 아이디어 & 자유 제안 영역 (OPEN — 제약 없음)
+- **하이브리드 스토리지 세부 전략:** Google Drive API 직접 연동 vs Windows용 Google Drive 활용 비교, 이관 기준(기간/디스크 임계치/LRU), 고유 ID 기반 네이밍 및 DB 메타데이터(`gdrive_file_id`, `storage_tier` 등) 설계, 폴백 조회 시 스트리밍 vs MinIO 재캐싱 전략 비교·추천.
+- **비교 경험 아이디어:** 카드형 썸네일 뷰(이미지/PDF 1페이지 썸네일), 우수 과제(Best/Pin) 상단 고정 등 → PC와 모바일 각각에서 가장 직관적인 비교 UX 설계.
+- **인증·계정 선택지:** ID/PW 생성 방식(관리자 발급 vs 본인 회원가입 vs 학원 초대코드 승인), 세션/토큰 전략(Redis 활용), OAuth2(구글/네이버/카카오 등) 지원 여부 비교·추천.
+- **문서 뷰어·업로드 파이프라인:** 단일 노트북의 CPU/RAM 제약을 고려한 대용량 다중 업로드 및 Office/PDF 무다운로드 열람 아키텍처 제안.
+- **추가 가치 제안:** 모바일 사용성(PWA, 카메라 즉시 촬영 업로드, 알림 등)이나 학원 운영 효율을 높이는 기능 제안.
+
+## 3. 진행 방식 및 산출물
+1. **의사결정이 필요한 선택지 정리:** 인증/가입 정책, 공개 범위, 문서 뷰어 전략, MinIO ↔ Google Drive 백업·폴백 방식.
+2. **상업용 아키텍처 및 UX 청사진:** PC·모바일 워크플로우, 모노레포 폴더 구조, DB/Redis/MinIO/Google Drive 연동, 인프라 구조.
+3. **고도화 제안:** 차별화 기능 또는 단일 노트북 서버 운영 안정화 전략 3~5가지.
+4. **실행 로드맵:** 선택지 확정 후 즉시 구현에 들어갈 수 있는 단계별 계획.</pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" id="p-opt-b">
+            <div class="code-box">
+              <div class="code-head">
+                <div class="code-title"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span>Option_B_자율설계_즉시실행형.md</div>
+                <button class="copy-btn" data-copy="promptB" type="button">📋 원문 복사</button>
+              </div>
+              <pre id="promptB">아래 **[필수 제약]**을 기반으로, 워크플로우·편의성·직관성·장기 유지보수성을 최우선으로 하는 **최적의 상업용 아키텍처와 초기 실행 스캐폴딩**을 설계해줘. 필수 제약 외의 세부 구현과 기능은 제한하지 않으니, 네가 판단하기에 가장 완성도 높은 방식과 추가 기능을 적극적으로 반영해줘.
+
+## 1. 필수 제약 (Hard Constraints)
+- **비즈니스 모델:** 학원 소개 + 대메뉴(과제) > 중메뉴(과제 종류) 구조의 **출제형 과제** 플랫폼.
+- **핵심 기능:**
+  - 다중 파일 업로드 및 PDF·DOCX·PPTX·이미지 등의 **웹 내 무다운로드 즉시 열람**.
+  - 학생 간 과제 상호 비교 기능 (공개 범위와 개인정보 보호는 상업용 기준에 맞게 설계).
+  - **강사 피드백**과 **일반 댓글**의 구조적·시각적 분리.
+- **멀티 디바이스(PC + 모바일):** 모바일 브라우저에서도 업로드, 문서 읽기, 과제 비교, 피드백 확인이 불편함 없이 동작하는 반응형/모바일 친화적 UX 필수.
+- **스택 & 인프라:** **단일 노트북 서버** 환경에서 Spring Boot, React + Vite(TypeScript), PostgreSQL, Redis, MinIO, Docker Compose, Gabia + Cloudflare Tunnel(`.env` 키 주입).
+- **MinIO 영속화 규칙:** MinIO 오브젝트 데이터는 Docker 내부가 아닌 **현재 프로젝트 폴더 내부의 하위 폴더**에 바인드 마운트하여 저장한다(경로 하드코딩 금지, `.env` 설정).
+- **지속 가능한 하이브리드 스토리지(MinIO + Google Drive):**
+  - 노트북 로컬 디스크 고갈 방지를 위해 **MinIO(Hot) + Google Drive(Cold Archive)** 계층 구조 설계.
+  - **주기적 배치**로 오래된 파일(또는 디스크 임계치 초과 시)을 Google Drive로 백업/이관한 뒤 로컬 정리.
+  - 로컬에서 정리된 파일 열람 시 **Google Drive에서 투명하게 가져오는 폴백(Fallback) 조회** 지원.
+
+## 2. 자율 설계 및 창의적 확장 영역 (AI Discretion)
+- **스토리지 계층화 최적화:** Google Drive API 직접 연동 vs Windows Google Drive 동기화 비교 후 최적안 채택, 폴백 스트리밍 vs MinIO 재캐싱, 썸네일 로컬 유지 전략.
+- **비교·학습 UX:** PC(와이드)와 모바일(세로) 특성에 맞춘 직관적 비교·탐색 경험 자유 설계.
+- **인증·권한:** Redis 기반 인증, 가입 방식, OAuth2 연동 여부를 확장 가능하게 설계하고 선택지 명시.
+- **상업용 유지보수성 & 저사양 최적화:** 노트북 단일 노드 컨테이너 메모리 제한, Flyway 마이그레이션, 비동기 문서 파이프라인, API 타입 안정성, 리버스 프록시, DB 백업 전략.
+- **차별화 기능 제안:** PWA, 모바일 카메라 제출 등 선택 모듈 제안.
+
+## 3. 출력 요구사항
+1. 아키텍처 & UX 핵심 설계 (근거 및 트레이드오프)
+2. 선택사항 제안표 (인증/OAuth2, 공개 정책, Google Drive 연동 방식 등)
+3. 모노레포 디렉터리 트리, `docker-compose.yml`, `.env.example`
+4. PostgreSQL 초기 스키마, Redis 활용 구조, 문서 뷰어 및 MinIO ↔ Google Drive 배치/폴백 시퀀스
+5. Phase별 구현 마일스톤</pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" id="p-opt-c">
+            <div class="code-box">
+              <div class="code-head">
+                <div class="code-title"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span>사업장소개_전후사진_예약_프롬프트.md</div>
+                <button class="copy-btn" data-copy="promptC" type="button">📋 원문 복사</button>
+              </div>
+              <pre id="promptC">아래 [필수 고정 사항]만 엄격히 준수하고, 그 외의 모든 영역은 네 판단으로 더 뛰어나고 지속 가능한 상업용 구조와 UX를 자유롭게 제안해줘. 바로 코드를 생성하지 말고 먼저 /plan 관점에서 선택지와 설계안을 정리해줘.
+
+## 1. 필수 고정 사항 (MUST)
+- 서비스 목적: 전반적인 사업장 소개 + 서비스 전·후(Before/After) 사진 포트폴리오 + 고객 신청·예약 홈페이지.
+- 핵심 도메인 요구:
+  1. 사업장 소개: 브랜드 스토리, 핵심 서비스 안내(소요시간·예상 비용 범위), 영업시간, 지도/오시는 길.
+  2. 서비스 전·후 사진: 카테고리별 필터, 좌우로 밀어서 비교하는 Before/After 슬라이더 UI, 관리자 사진 업로드 및 노출 관리.
+  3. 신청 및 예약 기능: 서비스 선택 → 휴무일/마감 시간 제외 날짜·시간 슬롯 선택 → 고객 정보 및 참고 사진 첨부 → 예약번호 발급.
+  4. 예약 조회/취소 및 중복 예약 방지(동일 시간대 동시 신청 충돌 차단).
+  5. 관리자 페이지: 예약 승인/확정/완료/취소 처리, 임시 휴무일 설정, 포트폴리오/서비스 항목 관리.
+- 디바이스 지원: 스마트폰(모바일)과 PC 모두에서 터치 슬라이더·예약 폼이 매끄럽게 동작하는 반응형 UI 필수.
+- 기술 스택 및 인프라: Spring Boot, React + Vite (TypeScript), PostgreSQL, Redis(선택), MinIO(호스트 폴더 바인드 마운트, 하드코딩 금지), Docker Compose + Gabia + Cloudflare Tunnel(.env 설정).
+
+## 2. 선택지 및 자유 제안 영역 (OPEN)
+- 비회원 예약 조회 보안 및 스팸(봇) 방지 방식 (Cloudflare Turnstile, Rate Limit 등).
+- 예약 접수·확정 알림 연동 전략: 초기 무료 방식(이메일/텔레그램 또는 안드로이드 공기계 textbee 셀프호스팅 연동) vs 공식 문자/카카오 알림톡 API 비교·추천.
+- 전·후 사진 자동 리사이징·WebP 변환 및 로딩 최적화 전략.
+
+## 3. 산출물
+1. 의사결정이 필요한 선택지 정리 (알림 방식, 수용 인원 슬롯 규칙, 관리자 인증)
+2. PC·모바일 사용자 워크플로우 및 DB 스키마(중복 예약 방지 인덱스 포함)
+3. Docker Compose 및 모노레포 폴더 구조, 단계별 구현 로드맵</pre>
+            </div>
+          </div>
+        </section>
+        <!-- ================================================================
+             CH 06: Web Service Map (Why Web + HTML/CSS/JS + FE/BE API Flow)
+             ================================================================ -->
+        <section class="sec reveal" id="ch-6">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 06</span>
+              <h2 class="sec-title">웹 서비스 구조 한눈에 보기 (프론트 · 백엔드 · 언어)</h2>
+              <p class="sec-one-liner">설치 없이 링크로 여는 웹의 장점과, 화면(React) ↔ 서버(Spring Boot)가 대화하는 원리입니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-6" type="button">✓ 완료</button>
+          </div>
+
+          <!-- Compact 4-Language Summary -->
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="vcard"><span class="vcard-ico">⚡</span><h4>JS / TypeScript</h4><p>브라우저 유일 표준 · <b>화면(React)</b></p></div>
+            <div class="vcard" style="border-color:var(--primary);"><span class="vcard-ico">☕</span><h4>Java / Kotlin</h4><p>안정적 생태계 · <b>서버(Spring Boot)</b></p></div>
+            <div class="vcard"><span class="vcard-ico">🐍</span><h4>Python</h4><p>AI · 자동화 · 데이터 처리</p></div>
+            <div class="vcard"><span class="vcard-ico">🔧</span><h4>C / C++</h4><p>장비 제어 · 초저지연 윈도우 앱</p></div>
+          </div>
+
+          <!-- Interactive 3-Layer Sandbox -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🧱 체험 1. HTML(뼈대) · CSS(디자인) · JS(동작) 스위치</div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <label class="switch"><span>CSS 디자인</span><input type="checkbox" id="cssToggle" checked /><span class="switch-track"></span></label>
+                <label class="switch"><span>JS 동작</span><input type="checkbox" id="jsToggle" checked /><span class="switch-track"></span></label>
+              </div>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="vcard" style="padding:11px 14px;"><h4>🧱 HTML5 (뼈대)</h4><p>제목, 썸네일, 버튼 위치 배치</p></div>
+                <div class="vcard" style="padding:11px 14px;"><h4>🎨 CSS (인테리어)</h4><p>색상, 둥근 모서리, 모바일 반응형</p></div>
+                <div class="vcard" style="padding:11px 14px;"><h4>⚡ JavaScript (동작)</h4><p>버튼 클릭 시 서버 전송·화면 전환</p></div>
+              </div>
+              <div style="padding:10px;">
+                <div class="layer-demo-card styled" id="layerDemoCard">
+                  <div class="ld-thumb">📄 1주차 과제.pdf</div>
+                  <div style="font-weight:800;font-size:0.94rem;">김민수 학생 제출물</div>
+                  <div id="ldLikeTxt" style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">강사 확인 대기중 · 좋아요 0</div>
+                  <button class="ld-btn" id="ldBtn" type="button">👍 우수 과제 추천</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live API Packet Flow Simulator -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🍽️ 체험 2. 버튼을 누르면 화면(홀) ↔ 서버(주방)로 데이터가 이동하는 과정</div>
+              <button class="btn-p" id="apiSendBtn" type="button">📤 요청 보내기 시뮬레이션</button>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 840 210" xmlns="http://www.w3.org/2000/svg" id="archSvg">
+                <line x1="210" y1="105" x2="310" y2="105" stroke="#94a3b8" stroke-width="2.2" class="flow-line"/>
+                <line x1="510" y1="82" x2="610" y2="46" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+                <line x1="510" y1="105" x2="610" y2="105" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+                <line x1="510" y1="128" x2="610" y2="164" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+
+                <circle id="apiDot" cx="210" cy="105" r="7" fill="#f59e0b" opacity="0"/>
+
+                <g class="node-btn" data-arch="fe">
+                  <rect x="16" y="45" width="194" height="120" rx="14" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="113" y="82" text-anchor="middle" font-size="22">💻</text>
+                  <text x="113" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-main)">React + Vite (TS)</text>
+                  <text x="113" y="128" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">프론트엔드 (홀 · 화면)</text>
+                  <text x="113" y="146" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">링크 하나로 PC·모바일 즉시 접속</text>
+                </g>
+
+                <g class="node-btn" data-arch="be">
+                  <rect x="312" y="45" width="198" height="120" rx="14" fill="var(--cyan-light)" stroke="var(--cyan)" stroke-width="2"/>
+                  <text x="411" y="82" text-anchor="middle" font-size="22">⚙️</text>
+                  <text x="411" y="108" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--text-main)">Spring Boot</text>
+                  <text x="411" y="128" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">백엔드 (주방 · 두뇌)</text>
+                  <text x="411" y="146" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">인증 · API · 파일 처리</text>
+                </g>
+
+                <g class="node-btn" data-arch="pg">
+                  <rect x="612" y="18" width="210" height="50" rx="11" fill="var(--emerald-light)" stroke="var(--emerald)" stroke-width="1.8"/>
+                  <text x="717" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-main)">🐘 PostgreSQL</text>
+                  <text x="717" y="56" text-anchor="middle" font-size="10" fill="var(--text-sub)">회원 · 과제 · 예약 영구저장</text>
+                </g>
+                <g class="node-btn" data-arch="rd">
+                  <rect x="612" y="80" width="210" height="50" rx="11" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.8"/>
+                  <text x="717" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-main)">⚡ Redis</text>
+                  <text x="717" y="118" text-anchor="middle" font-size="10" fill="var(--text-sub)">로그인 세션 · 초고속 캐시</text>
+                </g>
+                <g class="node-btn" data-arch="mn">
+                  <rect x="612" y="142" width="210" height="50" rx="11" fill="var(--violet-light)" stroke="var(--violet)" stroke-width="1.8"/>
+                  <text x="717" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-main)">📦 MinIO</text>
+                  <text x="717" y="180" text-anchor="middle" font-size="10" fill="var(--text-sub)">PDF · 전후사진 파일 저장</text>
+                </g>
+              </svg>
+            </div>
+            <div class="caption-bar" id="archLog">
+              👆 <b>[요청 보내기 시뮬레이션]</b>을 누르거나 각 박스를 클릭해 역할을 확인하세요.
+            </div>
+          </div>
+        </section>
+<section class="sec reveal" id="ch-7">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 07</span>
+              <h2 class="sec-title">데이터베이스 &amp; 노트북 용량 방어 전략</h2>
+              <p class="sec-one-liner">영구 DB(PostgreSQL) · 초고속 메모리(Redis) · 하이브리드 파일 저장(MinIO + Google Drive)</p>
+            </div>
+            <button class="done-btn" data-done="ch-7" type="button">✓ 완료</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="vcard">
+              <span class="vcard-ico">🗄️</span>
+              <h4>관계형 DB (RDBMS)</h4>
+              <p><b>PostgreSQL</b> · MySQL · Oracle<br/>디스크 영구 저장 (튼튼한 엑셀 표)</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">⚡</span>
+              <h4>인메모리 DB</h4>
+              <p><b>Redis</b> · H2<br/>RAM 메모리 저장 (눈 깜짝할 속도)</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">☁️</span>
+              <h4>하이브리드 파일</h4>
+              <p><b>MinIO + Google Drive</b><br/>최신은 로컬, 오래된 건 클라우드</p>
+            </div>
+          </div>
+
+          <!-- Interactive MinIO <-> Google Drive Simulator -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">💾 시뮬레이션: 노트북 디스크 고갈 방지 &amp; 폴백 조회</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn-o" id="simHotBtn" type="button">⚡ 최신 파일 열람</button>
+                <button class="btn-o" id="simBatchBtn" type="button">🧹 새벽 배치 백업 실행</button>
+                <button class="btn-p" id="simColdBtn" type="button">☁️ 오래된 파일 열람 (폴백)</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:5px;">
+                <span>노트북 로컬 디스크 사용량 (MinIO)</span>
+                <span id="diskPctTxt" style="color:var(--rose);">88% (주의!)</span>
+              </div>
+              <div class="disk-meter"><div class="disk-fill" id="diskFill"></div></div>
+            </div>
+
+            <div class="svg-box">
+              <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg">
+                <line id="stLine1" x1="185" y1="60" x2="310" y2="60" stroke="#94a3b8" stroke-width="2.5"/>
+                <line id="stLine2" x1="505" y1="60" x2="628" y2="60" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+                <rect x="14" y="24" width="170" height="72" rx="12" fill="var(--bg-soft)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="99" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-main)">🧑‍🎓 학생 / 강사</text>
+                <text x="99" y="74" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">웹 뷰어 열람 요청</text>
+
+                <rect id="stMinioBox" x="312" y="24" width="192" height="72" rx="12" fill="var(--violet-light)" stroke="var(--violet)" stroke-width="2"/>
+                <text x="408" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-main)">📦 MinIO (로컬 Hot)</text>
+                <text x="408" y="74" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">./storage/minio-data</text>
+
+                <rect id="stGdriveBox" x="630" y="24" width="176" height="72" rx="12" fill="var(--emerald-light)" stroke="var(--emerald)" stroke-width="2"/>
+                <text x="718" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-main)">📁 Google Drive</text>
+                <text x="718" y="74" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">장기 보관 (Cold Archive)</text>
+              </svg>
+            </div>
+            <div class="caption-bar" id="stSimMsg">
+              버튼 3개를 순서대로 눌러 <b>로컬 고속 조회 → 배치 이관 → Google Drive 폴백 조회</b> 흐름을 확인해 보세요.
+            </div>
+          </div>
+        </section>
+<section class="sec reveal" id="ch-8">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 08</span>
+              <h2 class="sec-title">네트워크 처리 흐름 (외부 → 내 노트북)</h2>
+              <p class="sec-one-liner">공유기 포트포워딩 없이 Cloudflare 암호화 터널로 안전하게 접속합니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-8" type="button">✓ 완료</button>
+          </div>
+
+          <div class="stage" style="margin-top:0;">
+            <div class="stage-top">
+              <div class="stage-label">📡 실시간 접속 흐름 (각 노드 클릭 가능)</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-p" id="netPlay" type="button">▶ 단계별 재생</button>
+                <button class="btn-o" id="netModeBtn" type="button">요청: 화면(/)</button>
+              </div>
+            </div>
+
+            <div class="svg-box">
+              <svg viewBox="0 0 860 190" xmlns="http://www.w3.org/2000/svg">
+                <!-- Animated paths -->
+                <line x1="126" y1="95" x2="162" y2="95" stroke="#4f46e5" stroke-width="2.5" class="flow-line"/>
+                <line x1="286" y1="95" x2="322" y2="95" stroke="#0ea5e9" stroke-width="2.5" class="flow-line"/>
+                <line x1="466" y1="95" x2="502" y2="95" stroke="#f59e0b" stroke-width="2.5" class="flow-line"/>
+                <path id="netPathFe" d="M 622 82 L 668 48" stroke="#4f46e5" stroke-width="2.6" class="flow-line"/>
+                <path id="netPathBe" d="M 622 108 L 668 142" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+
+                <g class="node-btn" id="nn0" data-ns="0">
+                  <rect x="10" y="60" width="116" height="70" rx="12" fill="var(--bg-soft)" stroke="#64748b" stroke-width="2"/>
+                  <text x="68" y="90" text-anchor="middle" font-size="18">🌐</text>
+                  <text x="68" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text-main)">외부 사용자</text>
+                </g>
+
+                <g class="node-btn" id="nn1" data-ns="1">
+                  <rect x="164" y="60" width="122" height="70" rx="12" fill="var(--cyan-light)" stroke="var(--cyan)" stroke-width="2"/>
+                  <text x="225" y="90" text-anchor="middle" font-size="18">🏷️</text>
+                  <text x="225" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text-main)">Gabia DNS</text>
+                </g>
+
+                <g class="node-btn" id="nn2" data-ns="2">
+                  <rect x="324" y="60" width="142" height="70" rx="12" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="2"/>
+                  <text x="395" y="90" text-anchor="middle" font-size="18">☁️</text>
+                  <text x="395" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text-main)">Cloudflare 터널</text>
+                </g>
+
+                <g class="node-btn" id="nn3" data-ns="3">
+                  <rect x="504" y="60" width="118" height="70" rx="12" fill="var(--emerald-light)" stroke="var(--emerald)" stroke-width="2"/>
+                  <text x="563" y="90" text-anchor="middle" font-size="18">🔀</text>
+                  <text x="563" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text-main)">Nginx 분기</text>
+                </g>
+
+                <g class="node-btn" id="nn4" data-ns="4">
+                  <rect x="670" y="16" width="178" height="64" rx="12" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="759" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-main)">💻 React + Vite (/)</text>
+                  <text x="759" y="62" text-anchor="middle" font-size="10" fill="var(--text-sub)">웹 화면 전달</text>
+                </g>
+
+                <g class="node-btn" id="nn5" data-ns="5">
+                  <rect x="670" y="108" width="178" height="64" rx="12" fill="var(--violet-light)" stroke="var(--violet)" stroke-width="2"/>
+                  <text x="759" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-main)">⚙️ Spring Boot (/api)</text>
+                  <text x="759" y="154" text-anchor="middle" font-size="10" fill="var(--text-sub)">DB · MinIO · Drive 처리</text>
+                </g>
+              </svg>
+            </div>
+            <div class="caption-bar" id="netMsg">
+              <b>흐름 요약:</b> 도메인 접속(Gabia) → 무료 HTTPS 암호화 터널(Cloudflare) → 안내 데스크(Nginx) → 내 노트북 서버
+            </div>
+          </div>
+        
+          <!-- Human-Only External Keys & .env Flow -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🔑 에이전트가 대신 못 해주는 것 — 외부 계정·키 발급 &amp; <code>.env</code> 연결</div>
+              <span class="tag tag-a">본인 명의 발급 필수</span>
+            </div>
+            <div class="ext-key-grid">
+              <div class="ext-key-card">
+                <div>
+                  <h4>1. 가비아 도메인</h4>
+                  <p>홈페이지 주소(예: <code>my-site.kr</code>)를 구매하고 네임서버를 Cloudflare로 변경합니다.</p>
+                </div>
+                <a class="install-link-btn secondary" href="https://www.gabia.com" target="_blank" rel="noopener noreferrer" style="justify-content:center;padding:6px 10px;font-size:0.78rem;">가비아 열기 ↗</a>
+              </div>
+              <div class="ext-key-card">
+                <div>
+                  <h4>2. Cloudflare 터널 토큰</h4>
+                  <p>Zero Trust → Tunnels에서 터널을 만들고 <b>토큰 문자열</b>을 복사합니다.</p>
+                </div>
+                <a class="install-link-btn secondary" href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer" style="justify-content:center;padding:6px 10px;font-size:0.78rem;">Cloudflare 대시보드 ↗</a>
+              </div>
+              <div class="ext-key-card">
+                <div>
+                  <h4>3. Google Drive / 알림 키</h4>
+                  <p>백업용 Google Drive API 키 또는 예약 알림(textbee/이메일) 키를 발급합니다.</p>
+                </div>
+                <a class="install-link-btn secondary" href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer" style="justify-content:center;padding:6px 10px;font-size:0.78rem;">Google Cloud 콘솔 ↗</a>
+              </div>
+              <div class="ext-key-card" style="border-color:var(--emerald);">
+                <div>
+                  <h4>4. <code>.env</code> 파일에 붙여넣기</h4>
+                  <p>발급받은 키를 프로젝트 폴더의 <code>.env</code> 파일에 채워 넣으면 연결 끝!</p>
+                </div>
+                <span class="tag tag-g" style="justify-content:center;">🔐 GitHub 업로드 금지</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 24h Laptop Server Practical Care -->
+          <div class="stage">
+            <div class="stage-top" style="margin-bottom:10px;">
+              <div class="stage-label">💻 노트북 1대 24시간 운영 시 사람이 챙길 3가지</div>
+            </div>
+            <div class="grid-3">
+              <div class="vcard">
+                <span class="vcard-ico">🔋</span>
+                <h4>1. 덮개 닫아도 절전 끄기</h4>
+                <p>윈도우 <b>[제어판 → 전원 옵션]</b>에서 "덮개를 닫을 때: 아무 것도 안 함", "절전 모드: 안 함" 설정</p>
+              </div>
+              <div class="vcard">
+                <span class="vcard-ico">🔄</span>
+                <h4>2. 윈도우 자동 재부팅 주의</h4>
+                <p>업데이트 후 재부팅되면 서버도 꺼집니다. Docker 자동 시작 옵션을 켜두고 가끔 접속을 확인하세요.</p>
+              </div>
+              <div class="vcard">
+                <span class="vcard-ico">📁</span>
+                <h4>3. 백업 폴더 눈으로 확인</h4>
+                <p>가끔 내 PC <code>./storage</code> 폴더와 Google Drive에 파일이 정상적으로 쌓이는지 확인합니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ================================================================
+             CH 09: Docker Bind Mount & GitHub Savepoints
+             ================================================================ -->
+        <section class="sec reveal" id="ch-9">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 09</span>
+              <h2 class="sec-title">Docker 데이터 보관 &amp; Git 세이브포인트</h2>
+              <p class="sec-one-liner">설정은 에이전트가 하지만, <strong>파일 유실 방지(바인드 마운트)</strong>와 <strong>코드 타임머신(GitHub)</strong> 원리는 꼭 알아두세요.</p>
+            </div>
+            <button class="done-btn" data-done="ch-9" type="button">✓ 완료</button>
+          </div>
+
+          <!-- Interactive Bind Mount Demo -->
+          <div class="stage" style="margin-top:0;">
+            <div class="stage-top">
+              <div class="stage-label">🧪 체험 1. Docker 컨테이너를 지웠다 다시 켜면 파일은 어떻게 될까?</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-p" id="dockerRestartBtn" type="button" style="background:var(--rose);">🔄 컨테이너 삭제 후 재시작</button>
+                <button class="btn-o" id="dockerRestoreBtn" type="button">초기화</button>
+              </div>
+            </div>
+            <div class="docker-arena">
+              <div class="docker-box" id="dBoxInner">
+                <div style="font-weight:800;font-size:0.9rem;margin-bottom:6px;">❌ 컨테이너 내부에만 저장</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Docker 상자 안 (일회용)</div>
+                <span class="file-chip alive" id="dFileBad">📄 학생과제_01.pdf</span>
+              </div>
+              <div class="docker-box" style="border-style:solid;border-color:var(--emerald);">
+                <div style="font-weight:800;font-size:0.9rem;margin-bottom:6px;">✅ 호스트 폴더 바인드 마운트</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">내 PC 폴더 <code>./storage/minio-data</code></div>
+                <span class="file-chip alive" id="dFileGood">📄 학생과제_01.pdf</span>
+              </div>
+            </div>
+            <div class="caption-bar" id="dockerMsg">
+              빨간 버튼을 눌러 <b>호스트 폴더 바인드 마운트</b>가 왜 프롬프트 필수 규칙인지 직접 확인해 보세요. (Docker Compose로 여러 서버를 파일 1개로 묶어 실행합니다.)
+            </div>
+          </div>
+
+          <!-- GitHub Savepoint & Deploy Pipeline -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🚀 체험 2. GitHub 타임머신 백업 &amp; 배포</div>
+              <button class="btn-p" id="gitPushBtn" type="button">⬆️ git push 시뮬레이션</button>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 820 160" xmlns="http://www.w3.org/2000/svg">
+                <line x1="172" y1="80" x2="296" y2="80" stroke="#4f46e5" stroke-width="2.5" class="flow-line"/>
+                <path d="M 468 68 L 570 38" stroke="#0ea5e9" stroke-width="2.3" class="flow-line"/>
+                <path d="M 468 92 L 570 122" stroke="#10b981" stroke-width="2.3" class="flow-line"/>
+
+                <circle id="gitDot" cx="172" cy="80" r="7" fill="#10b981" opacity="0"/>
+
+                <rect x="14" y="42" width="158" height="76" rx="12" fill="var(--bg-soft)" stroke="#64748b" stroke-width="2"/>
+                <text x="93" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-main)">💻 내 PC 개발</text>
+                <text x="93" y="94" text-anchor="middle" font-size="10" fill="var(--rose)">🛡️ .env 는 업로드 차단</text>
+
+                <rect x="298" y="42" width="170" height="76" rx="12" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="383" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text-main)">🐙 GitHub</text>
+                <text x="383" y="94" text-anchor="middle" font-size="10.5" fill="var(--text-sub)">세이브포인트 · 되돌리기</text>
+
+                <rect x="572" y="12" width="232" height="54" rx="11" fill="var(--cyan-light)" stroke="var(--cyan)" stroke-width="1.8"/>
+                <text x="688" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-main)">🚀 Render (클라우드)</text>
+                <text x="688" y="53" text-anchor="middle" font-size="10" fill="var(--text-sub)">PC 꺼도 되는 간편 호스팅</text>
+
+                <rect x="572" y="94" width="232" height="54" rx="11" fill="var(--emerald-light)" stroke="var(--emerald)" stroke-width="1.8"/>
+                <text x="688" y="118" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-main)">☁️ Cloudflare + Gabia</text>
+                <text x="688" y="135" text-anchor="middle" font-size="10" fill="var(--text-sub)">내 노트북 + 무료 HTTPS 도메인</text>
+              </svg>
+            </div>
+            <div class="caption-bar" id="gitMsg">
+              <b>핵심 습관:</b> 화면이 잘 돌아갈 때마다 에이전트에게 <b>"여기까지 Git 커밋해 줘"</b>라고 말하면, 언제든 안전하게 되돌릴 수 있습니다.
+            </div>
+          </div>
+        </section>
+<section class="sec reveal" id="ch-10">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 10</span>
+              <h2 class="sec-title">디자인 오픈소스 레퍼런스</h2>
+              <p class="sec-one-liner">마음에 드는 UI를 골라 에이전트에게 "이 스타일로 적용해 줘"라고 맡기세요.</p>
+            </div>
+            <button class="done-btn" data-done="ch-10" type="button">✓ 완료</button>
+          </div>
+
+          <div class="grid-2">
+            <!-- 21st.dev -->
+            <div class="design-card">
+              <div class="design-preview">
+                <div style="width:210px;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow-sm);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:0.75rem;font-weight:800;">✨ SaaS UI 컴포넌트</span>
+                    <span class="tag tag-p" style="font-size:0.65rem;padding:2px 6px;">TS</span>
+                  </div>
+                  <div style="height:6px;background:var(--primary-light);border-radius:99px;margin-top:8px;overflow:hidden;">
+                    <div style="width:72%;height:100%;background:var(--primary);"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="design-body">
+                <div><b>21st.dev</b><br/><small style="color:var(--text-muted);">React · TypeScript</small></div>
+                <a class="btn-o" href="https://21st.dev" target="_blank" rel="noopener">열기 ↗</a>
+              </div>
+            </div>
+
+            <!-- Uiverse -->
+            <div class="design-card">
+              <div class="design-preview">
+                <button class="uiverse-btn" type="button" onclick="showToast('Uiverse 스타일 호버 버튼!')">마우스를 올려보세요</button>
+              </div>
+              <div class="design-body">
+                <div><b>Uiverse.io</b><br/><small style="color:var(--text-muted);">HTML · CSS · Vanilla JS</small></div>
+                <a class="btn-o" href="https://uiverse.io" target="_blank" rel="noopener">열기 ↗</a>
+              </div>
+            </div>
+
+            <!-- CodePen -->
+            <div class="design-card">
+              <div class="design-preview">
+                <div class="ba-mini" title="좌우로 드래그해 보세요">
+                  <div class="ba-after">AFTER</div>
+                  <div class="ba-before" id="baBefore">BEFORE</div>
+                  <input class="ba-range" id="baRange" type="range" min="10" max="90" value="50" />
+                </div>
+              </div>
+              <div class="design-body">
+                <div><b>CodePen.io</b><br/><small style="color:var(--text-muted);">전·후 비교 슬라이더 등 샘플</small></div>
+                <a class="btn-o" href="https://codepen.io" target="_blank" rel="noopener">열기 ↗</a>
+              </div>
+            </div>
+
+            <!-- Codrops -->
+            <div class="design-card">
+              <div class="design-preview">
+                <div style="display:flex;gap:8px;">
+                  <span class="tag tag-p float-slow">인터랙션</span>
+                  <span class="tag tag-g float-slow" style="animation-delay:0.4s;">전환 효과</span>
+                  <span class="tag tag-a float-slow" style="animation-delay:0.8s;">갤러리</span>
+                </div>
+              </div>
+              <div class="design-body">
+                <div><b>Codrops</b><br/><small style="color:var(--text-muted);">tympanus.net/codrops</small></div>
+                <a class="btn-o" href="https://tympanus.net/codrops" target="_blank" rel="noopener">열기 ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="sec reveal" id="ch-11">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 11</span>
+              <h2 class="sec-title">실습 체크리스트 &amp; 한 줄 용어 사전</h2>
+              <p class="sec-one-liner">체크 상태는 자동 저장됩니다. 모르는 단어만 빠르게 검색하세요.</p>
+            </div>
+            <button class="done-btn" data-done="ch-11" type="button">✓ 완료</button>
+          </div>
+
+          
+          <!-- Interactive 5-Question O/X Quiz -->
+          <div class="stage" style="margin-top:0;margin-bottom:20px;border-color:var(--primary);">
+            <div class="stage-top">
+              <div class="stage-label">🎯 수업 마무리 5문항 O/X 퀴즈 (핵심 판단력 점검)</div>
+              <button class="btn-o" id="quizRestartBtn" type="button">🔄 다시 풀기</button>
+            </div>
+            <div class="quiz-box">
+              <div class="quiz-progress">
+                <span id="quizNumTxt">문제 1 / 5</span>
+                <span id="quizScoreTxt" style="color:var(--primary);">점수: 0점</span>
+              </div>
+              <div class="quiz-q" id="quizQText"></div>
+              <div class="quiz-btns">
+                <button class="ox-btn" id="quizBtnO" type="button">⭕ O (맞다)</button>
+                <button class="ox-btn" id="quizBtnX" type="button">❌ X (틀리다)</button>
+              </div>
+              <div class="quiz-explain" id="quizExplain"></div>
+              <div style="margin-top:12px;text-align:right;">
+                <button class="btn-p" id="quizNextBtn" type="button" style="display:none;">다음 문제 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chk-grid" id="chkGrid">
+            <label class="chk-item"><input type="checkbox" data-k="c1"/><span>윈도우 파일 확장명 표시 켜기</span></label>
+            <label class="chk-item"><input type="checkbox" data-k="c2"/><span>영어 폴더(<code>C:\dev\academy-web</code>) 생성</span></label>
+            <label class="chk-item"><input type="checkbox" data-k="c3"/><span>에이전트 <code>/plan</code>으로 설계 먼저 확인</span></label>
+            <label class="chk-item"><input type="checkbox" data-k="c4"/><span><code>.env</code> 비밀키 분리 및 <code>.gitignore</code> 등록</span></label>
+            <label class="chk-item"><input type="checkbox" data-k="c5"/><span>MinIO 호스트 폴더 저장 확인</span></label>
+            <label class="chk-item"><input type="checkbox" data-k="c6"/><span>에이전트 명령 승인 전 위험 명령어 확인 습관</span></label>
+            <label class="chk-item"><input type="checkbox" data-k="c7"/><span><code>/usage</code> 확인 후 길어진 세션 새로 정리</span></label>
+            <label class="chk-item"><input type="checkbox" data-k="c8"/><span>PC·모바일 문서 열람 및 비교 테스트</span></label>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="glossIn" type="text" placeholder="🔍 용어 필터 (예: API, 포트, 폴백, 터널...)"
+                   style="flex:1;min-width:200px;padding:9px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-soft);color:var(--text-main);font-size:0.86rem;" />
+          </div>
+          <div class="gloss-grid" id="glossGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-bg" id="searchModal">
+    <div class="modal">
+      <div class="modal-in">
+        <span>🔍</span>
+        <input id="sInput" type="text" placeholder="챕터나 용어 검색..." />
+        <button class="tool-btn" id="sClose" type="button" style="height:26px;">ESC</button>
+      </div>
+      <div class="modal-list" id="sList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">완료</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Toast */
+      const toastEl = document.getElementById('toast');
+      let tTimer = null;
+      window.showToast = function (msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(tTimer);
+        tTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+      };
+
+      /* Copy buttons */
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const el = document.getElementById(btn.dataset.copy);
+          if (!el) return;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(el.textContent);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = el.textContent;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            const orig = btn.textContent;
+            btn.classList.add('copied');
+            btn.textContent = '✓ 복사 완료';
+            setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
+            showToast('클립보드에 복사되었습니다.');
+          } catch {
+            showToast('직접 선택 후 Ctrl+C 해주세요.');
+          }
+        });
+      });
+
+      /* Theme & Font Size */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️ 라이트' : '🌙 다크';
+        localStorage.setItem('ac6_theme', t);
+      }
+      setTheme(localStorage.getItem('ac6_theme') || 'light');
+      themeBtn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+      let fs = parseInt(localStorage.getItem('ac6_fs') || '16', 10);
+      function setFs(v) {
+        fs = Math.max(13, Math.min(20, v));
+        root.style.setProperty('--base-fs', fs + 'px');
+        localStorage.setItem('ac6_fs', String(fs));
+      }
+      setFs(fs);
+      document.getElementById('fsDown').addEventListener('click', () => setFs(fs - 1));
+      document.getElementById('fsUp').addEventListener('click', () => setFs(fs + 1));
+
+      /* Desktop Wide Mode */
+      const wideToggleBtn = document.getElementById('wideToggleBtn');
+      function applyWide(collapsed) {
+        document.body.classList.toggle('sidebar-collapsed', collapsed);
+        wideToggleBtn.textContent = collapsed ? '◨ 목차 보기' : '◧ 넓게 보기';
+        localStorage.setItem('ac6_wide', collapsed ? '1' : '0');
+      }
+      applyWide(localStorage.getItem('ac6_wide') === '1');
+      wideToggleBtn.addEventListener('click', () => applyWide(!document.body.classList.contains('sidebar-collapsed')));
+
+      /* Mobile Sidebar */
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('backdrop');
+      const toggleNav = (open) => {
+        sidebar.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+      };
+      document.getElementById('menuBtn').addEventListener('click', () => toggleNav(!sidebar.classList.contains('open')));
+      backdrop.addEventListener('click', () => toggleNav(false));
+      document.querySelectorAll('.nav-link').forEach((a) => a.addEventListener('click', () => { if (window.innerWidth <= 1024) toggleNav(false); }));
+
+      /* Scroll Reveal + Progress + Scroll Spy */
+      const secs = Array.from(document.querySelectorAll('.sec'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const readProg = document.getElementById('readProg');
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.06 });
+      secs.forEach((s) => io.observe(s));
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        readProg.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+        let cur = secs[0]?.id;
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= 140) cur = s.id;
+        }
+        navLinks.forEach((a) => a.classList.toggle('active', a.dataset.ch === cur));
+      }, { passive: true });
+
+      /* Chapter Done Progress Ring */
+      const doneKey = 'ac6_done';
+      const doneSet = new Set(JSON.parse(localStorage.getItem(doneKey) || '[]'));
+      const progRing = document.getElementById('progRing');
+      const progText = document.getElementById('progText');
+      function renderDone() {
+        const total = secs.length;
+        const n = doneSet.size;
+        progText.textContent = `${n}/${total}`;
+        progRing.style.strokeDashoffset = (94.2 * (1 - n / total)).toFixed(1);
+        document.querySelectorAll('.done-btn').forEach((b) => {
+          const ok = doneSet.has(b.dataset.done);
+          b.classList.toggle('checked', ok);
+          b.textContent = ok ? '✓ 완료됨' : '✓ 완료';
+        });
+        navLinks.forEach((a) => a.classList.toggle('done', doneSet.has(a.dataset.ch)));
+      }
+      document.querySelectorAll('.done-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.done;
+          doneSet.has(id) ? doneSet.delete(id) : doneSet.add(id);
+          localStorage.setItem(doneKey, JSON.stringify([...doneSet]));
+          renderDone();
+        });
+      });
+      renderDone();
+
+      /* Tabs */
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = b.closest('.sec');
+          p.querySelectorAll('.tab-btn').forEach((x) => x.classList.remove('active'));
+          p.querySelectorAll('.tab-pane').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById(b.dataset.tab)?.classList.add('active');
+        });
+      });
+
+      /* Ch0: Windows File Extension Toggle */
+      const extToggle = document.getElementById('extToggle');
+      const fileEnv = document.getElementById('fileEnv');
+      const fileEnvName = document.getElementById('fileEnvName');
+      const fileEnvSub = document.getElementById('fileEnvSub');
+      const fileYmlName = document.getElementById('fileYmlName');
+      extToggle?.addEventListener('change', () => {
+        const on = extToggle.checked;
+        fileEnv.className = 'win-file ' + (on ? 'safe' : 'danger');
+        fileEnvName.textContent = on ? '.env (정상)' : '.env';
+        fileEnvSub.textContent = on ? '숨겨진 .txt 없음! 정상 인식' : '확장자 숨김 → .txt가 붙어도 모름!';
+        fileYmlName.textContent = on ? 'docker-compose.yml' : 'docker-compose';
+      });
+
+      /* Ch1: Token Prediction Simulator */
+      const tokScenarios = {
+        rain: {
+          input: '"내일 비가 많이 오면 집에서 나갈 때 ___"',
+          caption: '<b>핵심 원리:</b> 앞 문맥이 분명하면 정답 후보("우산을")에 확률이 강하게 모입니다.',
+          bars: [
+            { w: '우산을', p: 84, c: '#4f46e5' },
+            { w: '장화를', p: 9, c: '#0ea5e9' },
+            { w: '우비를', p: 5, c: '#10b981' },
+            { w: '선글라스를', p: 2, c: '#94a3b8' }
+          ]
+        },
+        code: {
+          input: '"학생이 [과제 제출] 버튼을 누르면 서버로 ___"',
+          caption: '<b>코딩도 똑같습니다:</b> 요구사항 문맥이 정확할수록 올바른 API·에러 처리 코드가 높은 확률로 생성됩니다.',
+          bars: [
+            { w: 'POST 요청', p: 79, c: '#4f46e5' },
+            { w: '파일 업로드', p: 14, c: '#10b981' },
+            { w: '유효성 검사', p: 5, c: '#0ea5e9' },
+            { w: '페이지 삭제', p: 2, c: '#f43f5e' }
+          ]
+        },
+        vague: {
+          input: '"그냥 홈페이지 하나 예쁘게 만들어줘 ___"',
+          caption: '<b>문맥이 부족할 때:</b> 확률이 여러 방향으로 흩어져서 AI가 임의로 아무 구조나 찍어 만듭니다.',
+          bars: [
+            { w: '쇼핑몰 틀', p: 28, c: '#f59e0b' },
+            { w: '단순 블로그', p: 26, c: '#f59e0b' },
+            { w: '회사 소개', p: 24, c: '#f59e0b' },
+            { w: '빈 템플릿', p: 22, c: '#94a3b8' }
+          ]
+        }
+      };
+      const tokInputTxt = document.getElementById('tokInputTxt');
+      const tokBars = document.getElementById('tokBars');
+      const tokCaption = document.getElementById('tokCaption');
+      function renderTok(key) {
+        const s = tokScenarios[key];
+        tokInputTxt.textContent = s.input;
+        tokCaption.innerHTML = s.caption;
+        tokBars.innerHTML = s.bars.map((b) => `
+          <div class="prob-row">
+            <span class="prob-word">${b.w}</span>
+            <div class="prob-track"><div class="prob-fill" style="width:${b.p}%;background:${b.c};"></div></div>
+            <span class="prob-pct">${b.p}%</span>
+          </div>
+        `).join('');
+      }
+      document.querySelectorAll('#tokPromptBtns .btn-o').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#tokPromptBtns .btn-o').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          renderTok(b.dataset.tp);
+        });
+      });
+      renderTok('rain');
+
+      /* Ch1: Context Window Bucket */
+      let ctxChat = 0, ctxCode = 0, ctxLog = 0;
+      const ctxPctLabel = document.getElementById('ctxPctLabel');
+      const ctxCaption = document.getElementById('ctxCaption');
+      function renderCtx() {
+        const total = Math.min(100, 18 + ctxChat + ctxCode + ctxLog);
+        document.getElementById('ctxSegChat').style.width = ctxChat + '%';
+        document.getElementById('ctxSegChat').textContent = ctxChat >= 10 ? '대화' : '';
+        document.getElementById('ctxSegCode').style.width = ctxCode + '%';
+        document.getElementById('ctxSegCode').textContent = ctxCode >= 10 ? '코드' : '';
+        document.getElementById('ctxSegLog').style.width = ctxLog + '%';
+        document.getElementById('ctxSegLog').textContent = ctxLog >= 10 ? '로그' : '';
+        if (total < 60) {
+          ctxPctLabel.style.color = 'var(--emerald)';
+          ctxPctLabel.textContent = total + '% (쾌적함)';
+          ctxCaption.innerHTML = '기억 공간이 여유롭습니다. 에이전트가 프로젝트 규칙과 앞의 대화를 정확히 기억합니다.';
+        } else if (total < 85) {
+          ctxPctLabel.style.color = 'var(--amber)';
+          ctxPctLabel.textContent = total + '% (주의 · 정리 권장)';
+          ctxCaption.innerHTML = '대화가 꽤 쌓였습니다. 큰 기능을 새로 시작하기 전에 <code>/usage</code>를 확인해 보세요.';
+        } else {
+          ctxPctLabel.style.color = 'var(--rose)';
+          ctxPctLabel.textContent = total + '% (포화! 앞 기억 유실 위험)';
+          ctxCaption.innerHTML = '⚠️ 책상이 가득 찼습니다! 옛날 지시를 까먹을 수 있으니 <b>새 세션을 열어 정리</b>하세요.';
+        }
+      }
+      document.getElementById('ctxAddPrompt').addEventListener('click', () => { if (18+ctxChat+ctxCode+ctxLog < 98) { ctxChat += 12; renderCtx(); } });
+      document.getElementById('ctxAddFiles').addEventListener('click', () => { if (18+ctxChat+ctxCode+ctxLog < 98) { ctxCode += 24; renderCtx(); } });
+      document.getElementById('ctxAddLogs').addEventListener('click', () => { if (18+ctxChat+ctxCode+ctxLog < 98) { ctxLog += 28; renderCtx(); } });
+      document.getElementById('ctxResetBtn').addEventListener('click', () => { ctxChat = 0; ctxCode = 0; ctxLog = 0; renderCtx(); showToast('새 세션으로 컨텍스트를 비웠습니다.'); });
+      renderCtx();
+
+      /* Ch2: Agent Tool-Calling & Permission Gate */
+      const agCodeLog = document.getElementById('agCodeLog');
+      const permGate = document.getElementById('permGate');
+      const permBadge = document.getElementById('permBadge');
+      const permTitle = document.getElementById('permTitle');
+      const permDesc = document.getElementById('permDesc');
+      const permAllowBtn = document.getElementById('permAllowBtn');
+      const permDenyBtn = document.getElementById('permDenyBtn');
+      const agNextBtn = document.getElementById('agNextBtn');
+      let agStep = 0, waitingApproval = false;
+
+      function highlightAgNode(idx) {
+        for (let i = 0; i < 4; i++) document.getElementById('agN' + i)?.classList.remove('active');
+        if (idx >= 0) document.getElementById('agN' + idx)?.classList.add('active');
+      }
+      function setPermUI(state, badge, title, desc, enableBtns) {
+        permGate.className = 'perm-gate ' + state;
+        permBadge.textContent = badge;
+        permTitle.textContent = title;
+        permDesc.innerHTML = desc;
+        permAllowBtn.disabled = !enableBtns;
+        permDenyBtn.disabled = !enableBtns;
+        waitingApproval = enableBtns;
+      }
+      function resetAgentSim() {
+        agStep = 0; highlightAgNode(-1);
+        agNextBtn.textContent = '▶ 다음 단계 실행';
+        agCodeLog.textContent = '// [▶ 다음 단계 실행]을 누르면 LLM과 내 윈도우 PC가 주고받는 실제 신호가 표시됩니다.';
+        setPermUI('idle', '🛡️ 로컬 에이전트 승인 대기창', '실행 대기 중', 'LLM은 클라우드에 있어서 내 PC를 직접 만질 수 없습니다. 내 PC의 <b>로컬 에이전트 앱</b>이 대신 실행하되, 중요한 작업 전에는 반드시 사용자에게 허락을 구합니다.', false);
+      }
+      agNextBtn.addEventListener('click', () => {
+        if (waitingApproval) { showToast('오른쪽 승인창에서 [허용] 또는 [거절]을 먼저 눌러주세요.'); return; }
+        agStep += 1;
+        if (agStep === 1) {
+          highlightAgNode(0);
+          agCodeLog.textContent = '[1단계 · 사용자 지시]\n"로그인 API 만들고 Docker로 백엔드 서버 켜줘."';
+          setPermUI('idle', '🛡️ 승인 대기창', '에이전트가 요청을 읽는 중...', '로컬 에이전트가 프로젝트 폴더 구조와 함께 LLM 두뇌로 질문을 보냅니다.', false);
+        } else if (agStep === 2) {
+          highlightAgNode(1);
+          agCodeLog.textContent = '[2단계 · LLM의 도구 호출(Tool Call) 신호]\n{\n  "tool": "write_file",\n  "path": "./backend/AuthController.java"\n}';
+          setPermUI('', '⚠️ 파일 생성 승인 요청', 'AuthController.java 생성할까요?', 'LLM은 직접 파일을 못 만듭니다. 내 PC의 에이전트가 대신 쓰기 전에 허락을 구합니다.', true);
+        } else if (agStep === 3) {
+          highlightAgNode(2);
+          agCodeLog.textContent = '[3단계 · 터미널 실행 요청]\n{\n  "tool": "run_shell_command",\n  "cmd": "docker compose up -d backend"\n}';
+          setPermUI('', '⚠️ 터미널 실행 승인 요청', 'docker compose up -d 실행할까요?', '내 윈도우에서 서버를 켜는 명령입니다. 안전한 명령인지 확인 후 허용하세요.', true);
+        } else if (agStep === 4) {
+          highlightAgNode(3);
+          agCodeLog.textContent = '[4단계 · 에러 자동 감지 & 자가 수정]\n❌ Error: Port 8080 is already in use\n🤖 LLM 판단: "8080 충돌 → 8081로 변경 후 재시도"\n✅ Started Application on port 8081 (성공!)';
+          setPermUI('allowed', '✅ 작업 완료', '스스로 에러를 고치고 서버 실행 완료!', '에러 로그가 자동으로 LLM에 전달되어, 사람이 복붙하지 않아도 문제를 해결했습니다.', false);
+          agNextBtn.textContent = '🔄 처음부터 다시 보기';
+        } else { resetAgentSim(); }
+      });
+      permAllowBtn.addEventListener('click', () => {
+        if (!waitingApproval) return;
+        waitingApproval = false; permAllowBtn.disabled = true; permDenyBtn.disabled = true;
+        permGate.className = 'perm-gate allowed';
+        permBadge.textContent = '✅ 사용자 허용 완료';
+        permTitle.textContent = agStep === 2 ? '파일 생성 완료!' : '서버 실행 명령 완료!';
+        permDesc.innerHTML = '로컬 에이전트가 작업을 실행하고 결과를 LLM에 보고했습니다. <b>[▶ 다음 단계 실행]</b>을 눌러주세요.';
+      });
+      permDenyBtn.addEventListener('click', () => {
+        if (!waitingApproval) return;
+        waitingApproval = false; permAllowBtn.disabled = true; permDenyBtn.disabled = true;
+        permGate.className = 'perm-gate denied';
+        permBadge.textContent = '🛑 사용자 거절 (안전 중단)';
+        permTitle.textContent = '실행이 취소되었습니다.';
+        permDesc.innerHTML = '내 PC에는 아무 변화도 일어나지 않았습니다.';
+      });
+      document.getElementById('agResetBtn').addEventListener('click', resetAgentSim);
+
+      /* Ch3: GUI Install Steps & IDE Screen Map */
+      const agStepNotes = [
+        '<b>💡 1단계 팁 (x64 vs ARM64):</b> 일반 윈도우 PC의 95%는 <b>x64</b>입니다. 시작 버튼 우클릭 → [시스템] → 시스템 종류에 ARM 글자가 없으면 <b>x64</b>를 받으세요.',
+        '<b>💡 2단계 팁:</b> 설치 마법사에서 Next만 눌러 설치한 뒤 실행하고, 평소 쓰는 <b>구글 계정</b>으로 로그인합니다.',
+        '<b>💡 3단계 팁:</b> 바탕화면 말고 <code>C:\\dev\\내프로젝트</code>처럼 영어 폴더를 만들고 <b>Open Folder</b>로 여세요. 신뢰 창이 뜨면 <b>예</b>를 누릅니다.',
+        '<b>💡 4단계 팁:</b> 오른쪽 AI 채팅창에 Chapter 05에서 복사한 프롬프트를 붙여넣고 엔터를 누르면 설계가 시작됩니다!'
+      ];
+      const cdxStepNotes = [
+        '<b>💡 1단계 팁:</b> OpenAI의 공식 Codex GUI는 <b>ChatGPT 데스크톱 앱</b> 안에 통합되어 있어, 위 버튼으로 앱만 설치하면 바로 쓸 수 있습니다.',
+        '<b>💡 2단계 팁:</b> ChatGPT 계정 로그인 후 앱 메뉴에서 <b>Codex</b> 모드로 전환합니다.',
+        '<b>💡 3단계 팁:</b> <b>New chat</b>을 누르고 내 영어 작업 폴더(<code>C:\\dev\\내프로젝트</code>)를 지정하면 그 폴더 안에서만 안전하게 작업합니다.',
+        '<b>💡 4단계 팁:</b> 프롬프트를 입력하면 에이전트가 계획을 세우고, 파일을 만들거나 실행하기 전에 승인 버튼을 띄워줍니다.'
+      ];
+      document.querySelectorAll('.step-track').forEach((track) => {
+        const group = track.dataset.stepGroup;
+        const cap = document.getElementById(group === 'ag' ? 'agStepCaption' : 'cdxStepCaption');
+        const notes = group === 'ag' ? agStepNotes : cdxStepNotes;
+        track.querySelectorAll('.step-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            track.querySelectorAll('.step-card').forEach((c) => c.classList.remove('active'));
+            card.classList.add('active');
+            cap.innerHTML = notes[parseInt(card.dataset.stepIdx, 10)];
+          });
+        });
+      });
+
+      const ideZoneNotes = {
+        files: '<b>1. 폴더 목록 (왼쪽):</b> 내 윈도우 탐색기 폴더와 똑같습니다. AI가 파일을 새로 만들면 여기에 실시간으로 파일이 생깁니다.',
+        editor: '<b>2. 파일 미리보기 / 변경점 (가운데):</b> 코드를 다 몰라도 괜찮습니다. 초록색은 새로 추가된 줄, 빨간색은 지워질 줄입니다.',
+        chat: '<b>3. AI 에이전트 채팅창 (오른쪽):</b> 내가 실제로 대화하는 곳입니다. 프롬프트를 붙여넣고, 선택지를 고르거나 [승인] 버튼을 누릅니다.'
+      };
+      const ideZoneMsg = document.getElementById('ideZoneMsg');
+      document.querySelectorAll('[data-ide-zone]').forEach((pane) => {
+        pane.addEventListener('click', () => {
+          document.querySelectorAll('[data-ide-zone]').forEach((p) => p.classList.remove('active'));
+          pane.classList.add('active');
+          ideZoneMsg.innerHTML = ideZoneNotes[pane.dataset.ideZone];
+        });
+      });
+
+      /* Ch4: Slash Command Info */
+      const cmdMap = {
+        plan: '<b>/plan</b> — 바로 코드를 생성하지 않고, 먼저 설계안과 선택지를 받아 합의한 뒤 진행합니다.',
+        resume: '<b>/resume</b> — 앱을 닫았거나 다음 날 다시 열었을 때 이전 작업 문맥을 그대로 이어갑니다.',
+        usage: '<b>/usage (/status)</b> — 현재 토큰 사용량과 기억 용량을 점검해 새 세션 정리 시점을 잡습니다.'
+      };
+      const cmdInfoBox = document.getElementById('cmdInfoBox');
+      document.querySelectorAll('[data-cmd-info]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-cmd-info]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          cmdInfoBox.innerHTML = cmdMap[b.dataset.cmdInfo];
+        });
+      });
+
+      /* Ch5: Unified 2-Student Project Switcher + Pillars + X-Ray + Prompt Tab Sync */
+      const projMeta = {
+        academy: {
+          title: '프로젝트 A · 학원 과제 비교 플랫폼 해부실 & 프롬프트',
+          sub: '학원 소개, 계층형 과제 메뉴, 무다운로드 문서 열람, MinIO+Google Drive 하이브리드 저장 구조입니다.',
+          defaultTab: 'p-opt-a',
+          pillars: [
+            ['🏫', '학원 소개 · 메뉴', '대메뉴(과제) > 중메뉴(유형) + 모바일 대응'],
+            ['📄', '무다운로드 열람', 'PDF·DOCX·PPTX 웹 즉시 뷰어 + 썸네일 비교'],
+            ['💬', '피드백 · 댓글 분리', '강사 공식 평가 vs 학생 토론 구조 분리'],
+            ['☁️', '하이브리드 저장', 'MinIO 로컬 + Google Drive 배치 백업·폴백']
+          ]
+        },
+        biz: {
+          title: '프로젝트 B · 사업장 소개 · 전후사진 · 예약 해부실 & 프롬프트',
+          sub: '매장 소개, Before/After 슬라이더 비교, 실시간 중복 방지 예약, 알림 연동 구조입니다.',
+          defaultTab: 'p-opt-c',
+          pillars: [
+            ['🏪', '사업장 소개 · 지도', '브랜드 스토리, 서비스 안내, 모바일 지도'],
+            ['🖼️', '전·후 사진 슬라이더', '손가락으로 밀어 비교하는 Before/After 갤러리'],
+            ['📅', '실시간 중복방지 예약', '가능 시간 슬롯 계산 + 비회원 예약번호 조회'],
+            ['🔔', '알림 & 관리자 페이지', 'textbee/API 자동 안내 + 사장님 승인·휴무 관리']
+          ]
+        }
+      };
+
+      const xrayData = {
+        academy: [
+          { ico: '💻', name: 'React + Vite (TS)', sub: '화면을 그리는 부품', analogy: '🏪 비유: 학원 로비 & 전자 게시판', what: '학생과 강사가 스마트폰·PC 브라우저에서 실제로 보고 터치하는 화면을 만듭니다.', why: '화면 크기에 따라 자동으로 예쁘게 변하는 반응형 UI와 과제 비교 카드를 부드럽게 구현합니다.' },
+          { ico: '⚙️', name: 'Spring Boot', sub: '뒤에서 일하는 서버 두뇌', analogy: '🏢 비유: 학원 행정실', what: '로그인한 학생이 맞는지 확인하고, 과제를 받아서 저장하고, 강사 피드백을 연결해 줍니다.', why: '오래 운영해도 튼튼하고 보안·권한 관리가 안정적이라 상업용 서비스의 뼈대로 적합합니다.' },
+          { ico: '🐘', name: 'PostgreSQL', sub: '영구 기록 데이터베이스', analogy: '📒 비유: 절대 지워지지 않는 학원 원부', what: '회원 정보, 출제된 과제 목록, 강사 피드백, 학생 댓글을 표 형태로 영구 보관합니다.', why: '엑셀과 달리 수십 명이 동시에 과제를 올리고 댓글을 달아도 데이터가 꼬이지 않습니다.' },
+          { ico: '⚡', name: 'Redis', sub: '초고속 임시 메모리', analogy: '🪪 비유: 0.01초 출입증 확인대', what: '"이 학생 지금 로그인한 상태 맞지?"를 메모리에 올려 눈 깜짝할 사이에 확인합니다.', why: '페이지 이동할 때마다 느려지지 않고, 필요 시 관리자가 즉시 로그아웃시킬 수 있습니다.' },
+          { ico: '📦', name: 'MinIO (호스트 마운트)', sub: '내 노트북 파일 창고', analogy: '🗄️ 비유: 내 방 책상 옆 파일 캐비닛', what: '학생들이 올린 PDF·PPTX·사진 원본을 내 PC 하위 폴더에 안전하게 보관합니다.', why: 'Docker 안에만 두면 업데이트할 때 파일이 날아갈 수 있어 실제 폴더에 연결했습니다.' },
+          { ico: '☁️', name: 'Google Drive 배치·폴백', sub: '용량 자동 관리 + 비상 꺼내기', analogy: '🚚 비유: 꽉 차면 외부 창고 이관, 필요 시 택배 회수', what: '오래된 과제를 새벽에 Google Drive로 옮기고, 누가 다시 열어보면 몰래 꺼내와서 보여줍니다.', why: '노트북 1대로 몇 년이고 디스크 용량 걱정 없이 운영하기 위한 핵심 장치입니다.' },
+          { ico: '📄', name: '무다운로드 웹 뷰어', sub: '브라우저 즉석 열람', analogy: '🖼️ 비유: 저장 안 해도 바로 펼쳐보는 전시대', what: 'PDF, Word, PPT를 스마트폰에 매번 다운로드하지 않고 웹 화면에서 바로 넘겨봅니다.', why: '친구 과제를 비교할 때마다 파일을 다운받는 번거로움을 없앱니다.' },
+          { ico: '💬', name: '피드백 vs 댓글 분리', sub: '공식 평가와 토론 구분', analogy: '📋 비유: 빨간펜 성적표 vs 자유 수다방', what: '강사의 공식 피드백은 상단에 강조하고, 학생 댓글은 별도 공간으로 나눕니다.', why: '댓글이 많이 달려도 선생님의 중요한 피드백이 묻히지 않게 구조부터 분리했습니다.' }
+        ],
+        biz: [
+          { ico: '🏪', name: '사업장 소개 & 지도', sub: '첫인상과 신뢰 확보', analogy: '🪧 비유: 매장 쇼윈도 + 약도', what: '사업장 강점, 대표 서비스(소요시간·가격 범위), 영업시간, 오시는 길 지도를 배치합니다.', why: '고객이 들어오자마자 5초 안에 신뢰하고 바로 예약 버튼으로 이동하게 합니다.' },
+          { ico: '🖼️', name: 'Before / After 슬라이더', sub: '서비스 전·후 비교 갤러리', analogy: '✨ 비유: 손가락으로 쓱 밀어보는 비포·애프터', what: '서비스 전과 후 사진을 한 프레임에 겹쳐두고 좌우로 밀어서 차이를 확인합니다.', why: '단순 사진 나열보다 설득력이 훨씬 높아 예약 전환율을 크게 올려줍니다.' },
+          { ico: '📅', name: '날짜·시간 슬롯 예약', sub: '실시간 가능 시간 계산', analogy: '🗓️ 비유: 빈 시간만 불 켜지는 예약판', what: '휴무일과 이미 예약된 시간을 자동으로 빼고 예약 가능한 시간 버튼만 보여줍니다.', why: '전화·카톡으로 "언제 되나요?"를 일일이 묻고 답하는 번거로움을 없앱니다.' },
+          { ico: '🔒', name: '중복 예약 충돌 방지', sub: '동시 신청 안전장치', analogy: '🚦 비유: 1초 차이로 겹쳐도 한 팀만 통과', what: '두 손님이 똑같은 시간을 동시에 눌러도 DB 규칙으로 한 명만 확정됩니다.', why: '이중 예약(오버부킹) 사고를 시스템이 원천 차단합니다.' },
+          { ico: '🔎', name: '비회원 예약 조회·취소', sub: '회원가입 없는 간편 확인', analogy: '🎫 비유: 영화관 예매번호 조회', what: '회원가입 없이 [예약번호 + 연락처]만으로 본인 예약 확인과 취소 요청이 가능합니다.', why: '첫 방문 고객이 회원가입 단계에서 이탈하지 않도록 진입장벽을 낮춥니다.' },
+          { ico: '📱', name: '알림 연동 (textbee / API)', sub: '예약 접수·확정 자동 안내', analogy: '🔔 비유: 자동 문자 발송 비서', what: '예약 접수·확정 시 알림을 보냅니다. 소규모는 공기계(textbee) 0원 연동, 커지면 공식 API로 확장합니다.', why: '확인 문자가 바로 와야 고객이 안심하고 노쇼(No-show)가 줄어듭니다.' },
+          { ico: '🛠️', name: '사장님 관리자 페이지', sub: '승인·휴무·사진 직접 관리', analogy: '🎛️ 비유: 매장 전용 카운터 대시보드', what: '예약 승인/거절, 임시 휴무일 설정, 전·후 사진 업로드를 버튼으로 직접 관리합니다.', why: '개발자 없이도 사장님이 직접 홈페이지를 계속 운영할 수 있습니다.' },
+          { ico: '🛡️', name: '스팸 방지 & 개인정보 동의', sub: '상업용 기본 보안', analogy: '🚧 비유: 매장 입구 자동 보안문', what: '비회원 예약 폼에 봇 차단(Turnstile 등)과 개인정보 동의 체크박스를 기본 적용합니다.', why: '가짜 예약 테러와 개인정보 법적 이슈를 예방합니다.' }
+        ]
+      };
+
+      const projMainTitle = document.getElementById('projMainTitle');
+      const projMainSub = document.getElementById('projMainSub');
+      const projPillars = document.getElementById('projPillars');
+      const xrayChips = document.getElementById('xrayChips');
+      const xrayInspector = document.getElementById('xrayInspector');
+
+      function renderXrayInspector(item) {
+        xrayInspector.innerHTML = `
+          <span class="xray-analogy">${item.analogy}</span>
+          <h3 style="font-size:1.15rem;margin-bottom:8px;">${item.ico} ${item.name}</h3>
+          <p style="font-size:0.9rem;color:var(--text-main);font-weight:600;margin-bottom:10px;">${item.what}</p>
+          <div class="xray-role-box">
+            <b>왜 내 프롬프트에 들어가 있나요?</b><br/>
+            <span style="color:var(--text-sub);">${item.why}</span>
+          </div>
+        `;
+      }
+
+      function renderProject(stu, syncTab) {
+        const meta = projMeta[stu];
+        projMainTitle.textContent = meta.title;
+        projMainSub.textContent = meta.sub;
+        projPillars.innerHTML = meta.pillars.map(([ico, t, d]) => `
+          <div class="vcard"><span class="vcard-ico">${ico}</span><h4>${t}</h4><p>${d}</p></div>
+        `).join('');
+
+        const list = xrayData[stu];
+        xrayChips.innerHTML = list.map((item, i) => `
+          <button class="xray-chip ${i === 0 ? 'active' : ''}" data-xidx="${i}" type="button">
+            <span class="xray-ico">${item.ico}</span>
+            <div><b>${item.name}</b><span>${item.sub}</span></div>
+          </button>
+        `).join('');
+        renderXrayInspector(list[0]);
+
+        xrayChips.querySelectorAll('.xray-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            xrayChips.querySelectorAll('.xray-chip').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderXrayInspector(list[parseInt(btn.dataset.xidx, 10)]);
+          });
+        });
+
+        if (syncTab) {
+          const targetBtn = document.querySelector(`#promptTabsBar [data-tab="${meta.defaultTab}"]`);
+          targetBtn?.click();
+        }
+      }
+
+      document.querySelectorAll('#xrayStudentTabs button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#xrayStudentTabs button').forEach((b) => {
+            b.classList.remove('btn-p'); b.classList.add('btn-o');
+          });
+          btn.classList.remove('btn-o'); btn.classList.add('btn-p');
+          renderProject(btn.dataset.xstu, true);
+        });
+      });
+      renderProject('academy', false);
+
+      /* Ch6: 3-Layer Sandbox + API Packet */
+      const cssToggle = document.getElementById('cssToggle');
+      const jsToggle = document.getElementById('jsToggle');
+      const layerDemoCard = document.getElementById('layerDemoCard');
+      const ldLikeTxt = document.getElementById('ldLikeTxt');
+      let likes = 0;
+      cssToggle.addEventListener('change', () => layerDemoCard.classList.toggle('styled', cssToggle.checked));
+      document.getElementById('ldBtn').addEventListener('click', () => {
+        if (!jsToggle.checked) { ldLikeTxt.textContent = '⚡ JS가 꺼져 있어 클릭해도 동작하지 않습니다.'; return; }
+        likes += 1; ldLikeTxt.textContent = `강사 확인 대기중 · 좋아요 ${likes} ✨`;
+      });
+
+      const archLog = document.getElementById('archLog');
+      const archDesc = {
+        fe: '<b>React + Vite (TS)</b> — PC·모바일 화면을 그리는 프론트엔드(홀)입니다.',
+        be: '<b>Spring Boot</b> — 로그인 검사·과제/예약 저장·파일 처리를 맡는 백엔드(주방)입니다.',
+        pg: '<b>PostgreSQL</b> — 회원·과제·예약·댓글을 표 형태로 영구 저장합니다.',
+        rd: '<b>Redis</b> — RAM 메모리에 로그인 세션을 올려 초고속으로 확인합니다.',
+        mn: '<b>MinIO</b> — PDF·전후사진 원본을 내 PC 폴더에 저장합니다.'
+      };
+      document.querySelectorAll('[data-arch]').forEach((n) => {
+        n.addEventListener('click', () => {
+          document.querySelectorAll('[data-arch]').forEach((x) => x.classList.remove('active'));
+          n.classList.add('active');
+          archLog.innerHTML = archDesc[n.dataset.arch];
+        });
+      });
+      const apiDot = document.getElementById('apiDot');
+      let apiBusy = false;
+      document.getElementById('apiSendBtn').addEventListener('click', () => {
+        if (apiBusy) return;
+        apiBusy = true;
+        const steps = [
+          { x: 210, y: 105, c: '#f59e0b', t: '1. <b>React 화면</b>에서 요청(POST /api/...) 출발!' },
+          { x: 411, y: 105, c: '#0ea5e9', t: '2. <b>Spring Boot</b>가 로그인 세션(Redis)과 데이터 유효성을 검사 중...' },
+          { x: 612, y: 164, c: '#8b5cf6', t: '3. 파일은 <b>MinIO</b>에, 기록은 <b>PostgreSQL</b>에 안전하게 저장 완료!' },
+          { x: 210, y: 105, c: '#10b981', t: '4. <b>200 OK</b> 응답 도착! 화면이 즉시 업데이트됩니다.' }
+        ];
+        apiDot.setAttribute('opacity', '1');
+        steps.forEach((s, i) => {
+          setTimeout(() => {
+            apiDot.setAttribute('cx', s.x); apiDot.setAttribute('cy', s.y); apiDot.setAttribute('fill', s.c);
+            archLog.innerHTML = s.t;
+            if (i === steps.length - 1) setTimeout(() => { apiDot.setAttribute('opacity', '0'); apiBusy = false; }, 900);
+          }, i * 850);
+        });
+      });
+
+      /* Ch7: Hybrid Storage Simulator */
+      const diskFill = document.getElementById('diskFill');
+      const diskPctTxt = document.getElementById('diskPctTxt');
+      const stSimMsg = document.getElementById('stSimMsg');
+      const stLine1 = document.getElementById('stLine1');
+      const stLine2 = document.getElementById('stLine2');
+      function resetStLines() {
+        stLine1.setAttribute('stroke', '#94a3b8'); stLine2.setAttribute('stroke', '#94a3b8');
+        stLine1.classList.remove('flow-line'); stLine2.classList.remove('flow-line');
+      }
+      document.getElementById('simHotBtn').addEventListener('click', () => {
+        resetStLines(); stLine1.setAttribute('stroke', '#8b5cf6'); stLine1.classList.add('flow-line');
+        stSimMsg.innerHTML = '⚡ <b>최신 파일 열람:</b> 로컬 MinIO에서 바로 읽어 0.1초 만에 화면에 표시합니다.';
+      });
+      document.getElementById('simBatchBtn').addEventListener('click', () => {
+        resetStLines(); stLine2.setAttribute('stroke', '#10b981'); stLine2.classList.add('flow-line');
+        diskFill.style.width = '34%'; diskFill.classList.add('healthy');
+        diskPctTxt.style.color = 'var(--emerald)'; diskPctTxt.textContent = '34% (여유 확보 완료!)';
+        stSimMsg.innerHTML = '🧹 <b>새벽 배치 이관:</b> 오래된 파일을 고유 ID 파일명으로 Google Drive에 백업하고 로컬 공간을 비웠습니다.';
+      });
+      document.getElementById('simColdBtn').addEventListener('click', () => {
+        resetStLines(); stLine1.setAttribute('stroke', '#f59e0b'); stLine2.setAttribute('stroke', '#f59e0b');
+        stLine1.classList.add('flow-line'); stLine2.classList.add('flow-line');
+        stSimMsg.innerHTML = '☁️ <b>Google Drive 폴백 조회:</b> 로컬에 없는 오래된 파일도 고유 ID로 Google Drive API에서 꺼내와 끊김 없이 보여줍니다.';
+      });
+
+      /* Ch8: Network Flow */
+      const netDescs = [
+        '<b>1단계 · 외부 사용자:</b> 스마트폰이나 PC에서 내 도메인 주소를 입력합니다.',
+        '<b>2단계 · Gabia DNS:</b> 도메인 주소를 Cloudflare 네임서버로 안내합니다.',
+        '<b>3단계 · Cloudflare 터널:</b> 무료 HTTPS 보안을 붙이고 암호화 통로로 내 노트북에 전달합니다.',
+        '<b>4단계 · Nginx 분기:</b> 화면 요청(/)은 React로, 데이터 요청(/api)은 Spring Boot로 나눕니다.',
+        '<b>5단계-A · React+Vite:</b> 웹 화면(HTML·CSS·JS)을 브라우저로 전송합니다.',
+        '<b>5단계-B · Spring Boot:</b> DB·MinIO에서 데이터를 가져옵니다. 오래된 파일은 Google Drive 폴백!'
+      ];
+      const netMsg = document.getElementById('netMsg');
+      let netTimer = null;
+      function setNetActive(idx) {
+        for (let i = 0; i < 6; i++) document.getElementById('nn' + i)?.classList.remove('active');
+        document.getElementById('nn' + idx)?.classList.add('active');
+        netMsg.innerHTML = netDescs[idx];
+      }
+      document.querySelectorAll('[data-ns]').forEach((n) => n.addEventListener('click', () => { clearInterval(netTimer); setNetActive(+n.dataset.ns); }));
+      document.getElementById('netPlay').addEventListener('click', () => {
+        clearInterval(netTimer); let i = 0; setNetActive(0);
+        netTimer = setInterval(() => { i++; if (i >= 6) { clearInterval(netTimer); return; } setNetActive(i); }, 1200);
+      });
+      let netApiMode = false;
+      const netModeBtn = document.getElementById('netModeBtn');
+      const netPathFe = document.getElementById('netPathFe');
+      const netPathBe = document.getElementById('netPathBe');
+      netModeBtn.addEventListener('click', () => {
+        netApiMode = !netApiMode;
+        netModeBtn.textContent = netApiMode ? '요청: API(/api)' : '요청: 화면(/)';
+        netPathFe.setAttribute('stroke', netApiMode ? '#94a3b8' : '#4f46e5'); netPathFe.classList.toggle('flow-line', !netApiMode);
+        netPathBe.setAttribute('stroke', netApiMode ? '#7c3aed' : '#94a3b8'); netPathBe.classList.toggle('flow-line', netApiMode);
+      });
+
+      /* Ch9: Docker Bind Mount & Git Push */
+      const dBoxInner = document.getElementById('dBoxInner');
+      const dFileBad = document.getElementById('dFileBad');
+      const dockerMsg = document.getElementById('dockerMsg');
+      document.getElementById('dockerRestartBtn').addEventListener('click', () => {
+        dBoxInner.classList.add('restarting');
+        setTimeout(() => {
+          dBoxInner.classList.remove('restarting');
+          dFileBad.className = 'file-chip vanished';
+          dFileBad.textContent = '❌ 학생과제_01.pdf (유실됨)';
+          dockerMsg.innerHTML = '💥 컨테이너 내부 파일은 사라졌지만, <b>호스트 폴더(./storage/minio-data)에 마운트된 파일은 안전하게 살아남았습니다!</b>';
+        }, 550);
+      });
+      document.getElementById('dockerRestoreBtn').addEventListener('click', () => {
+        dFileBad.className = 'file-chip alive'; dFileBad.textContent = '📄 학생과제_01.pdf';
+        dockerMsg.innerHTML = '초기화되었습니다. 다시 테스트해 볼 수 있습니다.';
+      });
+
+      const gitDot = document.getElementById('gitDot');
+      const gitMsg = document.getElementById('gitMsg');
+      document.getElementById('gitPushBtn').addEventListener('click', () => {
+        gitDot.setAttribute('opacity', '1');
+        const seq = [
+          { x: 172, y: 80, t: '1. <b>.gitignore</b>가 비밀 파일(.env)을 걸러내고 코드만 포장합니다.' },
+          { x: 383, y: 80, t: '2. <b>GitHub</b> 저장소에 세이브포인트가 안전하게 기록되었습니다.' },
+          { x: 688, y: 121, t: '3. <b>Cloudflare + Gabia</b>로 연결된 내 노트북(또는 Render)에 최신 서비스가 반영됩니다!' }
+        ];
+        seq.forEach((s, i) => {
+          setTimeout(() => {
+            gitDot.setAttribute('cx', s.x); gitDot.setAttribute('cy', s.y); gitMsg.innerHTML = s.t;
+            if (i === seq.length - 1) setTimeout(() => gitDot.setAttribute('opacity', '0'), 900);
+          }, i * 800);
+        });
+      });
+
+      /* Ch10: Mini Before/After Slider */
+      const baRange = document.getElementById('baRange');
+      const baBefore = document.getElementById('baBefore');
+      baRange.addEventListener('input', () => { baBefore.style.width = baRange.value + '%'; });
+
+      /* Ch11: 5-Question Interactive O/X Quiz */
+      const oxQuestions = [
+        { q: '1. 비밀번호와 Cloudflare 토큰이 들어 있는 .env 파일은 GitHub에 꼭 함께 올려야 한다.', a: 'X', exp: '❌ 틀렸습니다! .env 파일은 절대로 GitHub에 올리면 안 되며, .gitignore로 차단해 내 PC에만 보관해야 합니다.' },
+        { q: '2. MinIO 파일을 호스트 폴더(./storage)로 바인드 마운트하면, Docker 컨테이너를 지웠다 다시 켜도 파일이 유지된다.', a: 'O', exp: '⭕ 맞습니다! 내 윈도우 실제 폴더에 연결되어 있으므로 컨테이너를 업데이트하거나 재시작해도 안전합니다.' },
+        { q: '3. AI 에이전트와 대화가 너무 길어져 컨텍스트(기억 공간)가 꽉 차면, /usage를 확인하고 새 세션으로 정리하는 게 좋다.', a: 'O', exp: '⭕ 맞습니다! 기억 공간이 포화되면 앞부분 규칙을 잊고 엉뚱한 코드를 짤 수 있어 새 세션 정리가 효과적입니다.' },
+        { q: '4. 클라우드의 LLM은 내가 허락하지 않아도 내 윈도우 PC의 파일을 마음대로 지울 수 있다.', a: 'X', exp: '❌ 틀렸습니다! LLM은 도구 호출 신호만 보내며, 내 PC의 로컬 에이전트가 승인 게이트를 거쳐 사용자 허락 후 실행합니다.' },
+        { q: '5. 에러가 떴을 때 비전공자가 직접 코드를 고치기보다, 빨간 에러 문구(또는 화면 캡처)와 내가 누른 행동을 에이전트에 전달하는 게 빠르다.', a: 'O', exp: '⭕ 맞습니다! 정확한 에러 로그와 상황 한 줄만 넘겨주면 에이전트가 원인을 찾아 훨씬 정확하게 고쳐줍니다.' }
+      ];
+      let qIdx = 0, qScore = 0, qAnswered = false;
+      const quizNumTxt = document.getElementById('quizNumTxt');
+      const quizScoreTxt = document.getElementById('quizScoreTxt');
+      const quizQText = document.getElementById('quizQText');
+      const quizBtnO = document.getElementById('quizBtnO');
+      const quizBtnX = document.getElementById('quizBtnX');
+      const quizExplain = document.getElementById('quizExplain');
+      const quizNextBtn = document.getElementById('quizNextBtn');
+
+      function renderQuiz() {
+        qAnswered = false;
+        const item = oxQuestions[qIdx];
+        quizNumTxt.textContent = `문제 ${qIdx + 1} / ${oxQuestions.length}`;
+        quizScoreTxt.textContent = `점수: ${qScore} / ${oxQuestions.length}`;
+        quizQText.textContent = item.q;
+        quizBtnO.className = 'ox-btn'; quizBtnX.className = 'ox-btn';
+        quizBtnO.disabled = false; quizBtnX.disabled = false;
+        quizExplain.classList.remove('show');
+        quizNextBtn.style.display = 'none';
+      }
+      function answerQuiz(choice) {
+        if (qAnswered) return;
+        qAnswered = true;
+        const item = oxQuestions[qIdx];
+        const isRight = choice === item.a;
+        if (isRight) qScore += 1;
+        quizScoreTxt.textContent = `점수: ${qScore} / ${oxQuestions.length}`;
+        const pickedBtn = choice === 'O' ? quizBtnO : quizBtnX;
+        pickedBtn.classList.add(isRight ? 'correct' : 'wrong');
+        quizBtnO.disabled = true; quizBtnX.disabled = true;
+        quizExplain.innerHTML = item.exp;
+        quizExplain.classList.add('show');
+        quizNextBtn.style.display = 'inline-block';
+        quizNextBtn.textContent = qIdx === oxQuestions.length - 1 ? '🎉 결과 확인' : '다음 문제 →';
+      }
+      quizBtnO.addEventListener('click', () => answerQuiz('O'));
+      quizBtnX.addEventListener('click', () => answerQuiz('X'));
+      quizNextBtn.addEventListener('click', () => {
+        if (qIdx < oxQuestions.length - 1) { qIdx += 1; renderQuiz(); }
+        else {
+          quizQText.textContent = `🎉 퀴즈 완료! 총 ${oxQuestions.length}문제 중 ${qScore}문제를 맞혔습니다.`;
+          quizExplain.innerHTML = qScore === oxQuestions.length ? '완벽합니다! 이제 바로 실전 프로젝트에 들어가셔도 충분합니다.' : '틀린 문제의 핵심만 한 번 더 짚고 실습을 시작해 보세요!';
+          quizNextBtn.style.display = 'none';
+        }
+      });
+      document.getElementById('quizRestartBtn').addEventListener('click', () => { qIdx = 0; qScore = 0; renderQuiz(); });
+      renderQuiz();
+
+      /* Ch11: Checklist & Compact Glossary */
+      const chkState = JSON.parse(localStorage.getItem('ac6_chk') || '{}');
+      document.querySelectorAll('#chkGrid input').forEach((box) => {
+        const k = box.dataset.k;
+        if (chkState[k]) { box.checked = true; box.closest('.chk-item').classList.add('checked'); }
+        box.addEventListener('change', () => {
+          chkState[k] = box.checked;
+          box.closest('.chk-item').classList.toggle('checked', box.checked);
+          localStorage.setItem('ac6_chk', JSON.stringify(chkState));
+        });
+      });
+
+      const gloss = [
+        ['LLM (거대언어모델)', '방대한 글·코드를 학습해 다음 토큰을 예측하는 AI 두뇌'],
+        ['토큰 (Token)', 'AI가 텍스트와 코드를 처리하고 계산하는 최소 조각'],
+        ['컨텍스트 윈도우', '한 대화에서 AI가 동시에 기억할 수 있는 작업 공간 크기'],
+        ['환각 (Hallucination)', '모르는 정보도 그럴듯한 문장으로 이어 쓰려다 생기는 오류'],
+        ['AI 에이전트', 'LLM 두뇌에 파일·터미널 도구와 반복 검증 루프를 결합한 실행기'],
+        ['툴 콜링 (Tool Calling)', 'LLM이 직접 실행 대신 어떤 도구를 쓸지 신호로 요청하는 방식'],
+        ['권한 승인 게이트', '에이전트가 PC 파일을 바꾸거나 실행하기 전 사용자에게 묻는 안전장치'],
+        ['MCP', 'AI 에이전트에 DB·GitHub·브라우저 같은 외부 도구를 꽂는 표준 규격'],
+        ['AGENTS.md / GEMINI.md', '에이전트가 매 세션마다 자동으로 읽는 프로젝트 전용 규칙 파일'],
+        ['상대경로 (./)', '현재 프로젝트 폴더 기준의 파일 위치 (하드코딩 방지)'],
+        ['.env', '비밀번호·API 키를 따로 보관하는 설정 파일 (GitHub 업로드 금지)'],
+        ['localhost', '지금 작업 중인 내 컴퓨터 자신 (127.0.0.1)'],
+        ['포트 (Port)', '프로그램별 문 번호 (React 5173, Spring 8080)'],
+        ['REST API', '프론트와 백엔드가 대화하는 표준 주소 규칙'],
+        ['RDBMS (PostgreSQL)', '표 형태로 영구 저장하는 데이터베이스'],
+        ['Redis', 'RAM 메모리에 올려 초고속 처리하는 인메모리 DB'],
+        ['MinIO', '대용량 PDF·사진 파일을 저장하는 로컬 창고'],
+        ['폴백 (Fallback)', '로컬에 없으면 Google Drive에서 대신 꺼내오는 장치'],
+        ['바인드 마운트', 'Docker 폴더를 내 윈도우 실제 폴더와 연결해 데이터 보호'],
+        ['Nginx', '화면(/)과 API(/api) 요청을 분기하는 안내 데스크'],
+        ['Cloudflare 터널', '포트포워딩 없이 내 PC를 HTTPS로 여는 암호화 통로'],
+        ['OAuth2', '구글·네이버·카카오 계정으로 간편 로그인 연동'],
+        ['GitHub', '코드를 백업하고 이전 버전으로 되돌리는 타임머신']
+      ];
+      const glossGrid = document.getElementById('glossGrid');
+      const glossIn = document.getElementById('glossIn');
+      function renderGloss() {
+        const q = glossIn.value.trim().toLowerCase();
+        const items = gloss.filter(([t, d]) => !q || t.toLowerCase().includes(q) || d.toLowerCase().includes(q));
+        glossGrid.innerHTML = items.map(([t, d]) => `<div class="gloss-card"><b>${t}</b><span>${d}</span></div>`).join('')
+          || '<div style="color:var(--text-muted);font-size:0.84rem;">일치하는 용어가 없습니다.</div>';
+      }
+      glossIn.addEventListener('input', renderGloss);
+      renderGloss();
+
+      /* Global Search Modal (Ctrl+K) */
+      const sModal = document.getElementById('searchModal');
+      const sInput = document.getElementById('sInput');
+      const sList = document.getElementById('sList');
+      const idx = [
+        ...secs.map((s) => ({ t: s.querySelector('.sec-title').textContent, d: s.querySelector('.sec-one-liner').textContent, h: '#' + s.id })),
+        ...gloss.map(([t, d]) => ({ t: '[용어] ' + t, d, h: '#ch-11' }))
+      ];
+      function openS() { sModal.classList.add('open'); sInput.value = ''; renderS(''); setTimeout(() => sInput.focus(), 40); }
+      function closeS() { sModal.classList.remove('open'); }
+      function renderS(q) {
+        const lq = q.trim().toLowerCase();
+        const res = idx.filter((x) => !lq || x.t.toLowerCase().includes(lq) || x.d.toLowerCase().includes(lq)).slice(0, 10);
+        sList.innerHTML = res.map((x) => `<a class="modal-item" href="${x.h}">${x.t}<small>${x.d}</small></a>`).join('')
+          || '<div style="padding:14px;text-align:center;color:var(--text-muted);">검색 결과 없음</div>';
+        sList.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeS));
+      }
+      document.getElementById('searchBtn').addEventListener('click', openS);
+      document.getElementById('sClose').addEventListener('click', closeS);
+      sModal.addEventListener('click', (e) => { if (e.target === sModal) closeS(); });
+      sInput.addEventListener('input', (e) => renderS(e.target.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openS(); }
+        else if (e.key === 'Escape' && sModal.classList.contains('open')) closeS();
+      });
+    })();
+</script>
+</body>
+</html>
