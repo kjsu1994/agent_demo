@@ -8,6 +8,7 @@
 
 
 
+
     :root {
       --font-sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", "D2Coding", "Cascadia Code", "Consolas", monospace;
@@ -662,7 +663,7 @@
     @media (min-width: 1440px) {
       .gloss-grid { grid-template-columns: repeat(4, 1fr); }
       .chk-grid { grid-template-columns: repeat(3, 1fr); }
-      #ch-10 .grid-2 { grid-template-columns: repeat(4, 1fr); }
+      #ch-11 .grid-2 { grid-template-columns: repeat(4, 1fr); }
     }
 
     /* Responsive */
@@ -967,6 +968,112 @@
       .traffic-grid, .cheat-grid, .triage-grid, .ext-key-grid { grid-template-columns: 1fr; }
     }
 
+  
+
+    /* ==========================================================================
+       v7 Additional Visuals: Cost Comparison, Interactive Calculator, UI Order Dict
+       ========================================================================== */
+    .cost-compare-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px;
+    }
+    .cost-tier {
+      background: var(--bg-surface); border: 1.5px solid var(--border);
+      border-radius: 15px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .cost-tier.winner {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-light);
+    }
+    .cost-tier.winner::before {
+      content: "이번 강의 방식 · 최대 절감"; position: absolute; top: 0; left: 0; right: 0;
+      background: var(--emerald); color: #fff; font-size: 0.72rem; font-weight: 800;
+      text-align: center; padding: 3px 0;
+    }
+    .cost-tier.winner { padding-top: 34px; }
+    .cost-price {
+      font-size: 1.45rem; font-weight: 900; color: var(--text-main); margin: 8px 0 4px;
+      letter-spacing: -0.03em;
+    }
+    .cost-tier.winner .cost-price { color: var(--emerald); }
+    .cost-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+    .cost-list { list-style: none; padding: 0; margin: 0; font-size: 0.82rem; color: var(--text-sub); }
+    .cost-list li { padding: 4px 0; border-top: 1px dashed var(--border); }
+    .cost-list li:first-child { border-top: none; }
+
+    /* Interactive Cost Calculator */
+    .calc-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: stretch;
+    }
+    .calc-controls {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .calc-row { display: flex; flex-direction: column; gap: 5px; }
+    .calc-row label { font-size: 0.8rem; font-weight: 800; color: var(--text-main); }
+    .calc-select {
+      padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--bg-soft); color: var(--text-main); font-size: 0.84rem; font-family: inherit;
+    }
+    .calc-result {
+      background: var(--bg-surface); border: 1.5px solid var(--primary); border-radius: 13px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .calc-big { font-size: 1.8rem; font-weight: 900; color: var(--primary); letter-spacing: -0.03em; }
+    .calc-save-banner {
+      background: var(--emerald-light); border: 1px solid var(--emerald); border-radius: 10px;
+      padding: 10px 12px; font-size: 0.84rem; color: var(--text-main);
+    }
+    .calc-bar-wrap { margin-top: 8px; }
+    .calc-bar-item { margin-bottom: 7px; }
+    .calc-bar-lbl { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; margin-bottom: 3px; }
+    .calc-bar-bg { height: 10px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+    .calc-bar-fill { height: 100%; border-radius: 999px; transition: width 400ms ease; }
+
+    /* Cloudflare Upgrade Thresholds */
+    .cf-rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cf-rule-box {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .cf-rule-box.paid { border-left: 4px solid var(--amber); }
+    .cf-rule-box.free { border-left: 4px solid var(--emerald); }
+    .cf-rule-box ul { margin: 8px 0 0; padding-left: 1.1rem; font-size: 0.82rem; color: var(--text-sub); }
+    .cf-rule-box li { margin-bottom: 4px; }
+
+    /* UI Order Language Visual Dictionary (Ch 11) */
+    .ui-dict-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .ui-dict-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .ui-dict-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .ui-mini-visual {
+      height: 68px; border-radius: 9px; background: var(--bg-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; padding: 8px; overflow: hidden; position: relative;
+    }
+    .ui-order-say {
+      background: var(--primary-light); color: var(--text-main); border-radius: 8px;
+      padding: 7px 10px; font-size: 0.78rem; font-weight: 700; line-height: 1.45;
+    }
+    @keyframes shimmer {
+      0% { background-position: -140px 0; }
+      100% { background-position: 140px 0; }
+    }
+    .skel-bar {
+      height: 10px; border-radius: 5px;
+      background: linear-gradient(90deg, var(--border) 25%, var(--bg-surface) 50%, var(--border) 75%);
+      background-size: 280px 100%; animation: shimmer 1.6s infinite linear;
+    }
+
+    @media (max-width: 1024px) {
+      .cost-compare-grid, .calc-grid, .ui-dict-grid { grid-template-columns: 1fr; }
+      .cf-rule-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 1440px) {
+      .ui-dict-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
   </style>
 </head>
 <body>
@@ -1001,7 +1108,7 @@
             <circle id="progRing" cx="18" cy="18" r="15" fill="none" stroke="var(--emerald)" stroke-width="4"
                     stroke-dasharray="94.2" stroke-dashoffset="94.2" stroke-linecap="round" transform="rotate(-90 18 18)"/>
           </svg>
-          <span id="progText">0/12</span>
+          <span id="progText">0/13</span>
         </div>
       </div>
       <nav class="sidebar-nav">
@@ -1015,15 +1122,16 @@
         <a class="nav-link" href="#ch-4" data-ch="ch-4"><span class="nav-dot">4</span>승인 신호등 · 후속 멘트</a>
         <a class="nav-link" href="#ch-5" data-ch="ch-5"><span class="nav-dot">5</span>2인 X-Ray &amp; 프롬프트</a>
 
-        <div class="nav-cat">Part 3 · 내 서비스 지도</div>
+        <div class="nav-cat">Part 3 · 내 서비스 지도 &amp; 비용</div>
         <a class="nav-link" href="#ch-6" data-ch="ch-6"><span class="nav-dot">6</span>웹 구조 한눈에</a>
         <a class="nav-link" href="#ch-7" data-ch="ch-7"><span class="nav-dot">7</span>DB &amp; 하이브리드 저장</a>
         <a class="nav-link" href="#ch-8" data-ch="ch-8"><span class="nav-dot">8</span>외부 접속 · 키 · 노트북</a>
+        <a class="nav-link" href="#ch-9" data-ch="ch-9"><span class="nav-dot">9</span>실제 비용 &amp; 절감 계산기</a>
 
-        <div class="nav-cat">Part 4 · 유지보수 · 마무리</div>
-        <a class="nav-link" href="#ch-9" data-ch="ch-9"><span class="nav-dot">9</span>Docker &amp; Git 세이브</a>
-        <a class="nav-link" href="#ch-10" data-ch="ch-10"><span class="nav-dot">10</span>디자인 오픈소스</a>
-        <a class="nav-link" href="#ch-11" data-ch="ch-11"><span class="nav-dot">11</span>O/X 퀴즈 · 체크 · 사전</a>
+        <div class="nav-cat">Part 4 · 유지보수 · 디자인</div>
+        <a class="nav-link" href="#ch-10" data-ch="ch-10"><span class="nav-dot">10</span>Docker &amp; Git 세이브</a>
+        <a class="nav-link" href="#ch-11" data-ch="ch-11"><span class="nav-dot">11</span>디자인 · UI 주문 사전</a>
+        <a class="nav-link" href="#ch-12" data-ch="ch-12"><span class="nav-dot">12</span>O/X 퀴즈 · 체크 · 사전</a>
       </nav>
     </aside>
 
@@ -1105,10 +1213,7 @@
             </svg>
           </div>
         </section>
-        <!-- ================================================================
-             CH 00: Windows Minimum Prep (Human-Centric: 3 Essentials Only)
-             ================================================================ -->
-        <section class="sec reveal" id="ch-0">
+<section class="sec reveal" id="ch-0">
           <div class="sec-head">
             <div>
               <span class="sec-num">Chapter 00</span>
@@ -1407,10 +1512,7 @@
             </div>
           </div>
         </section>
-        <!-- ================================================================
-             CH 03: Easy GUI App Install Guide (Direct Clickable Links!)
-             ================================================================ -->
-        <section class="sec reveal" id="ch-3">
+<section class="sec reveal" id="ch-3">
           <div class="sec-head">
             <div>
               <span class="sec-num">Chapter 03</span>
@@ -1548,10 +1650,7 @@
             </div>
           </div>
         </section>
-        <!-- ================================================================
-             CH 04: Agent Collaboration, Approval Traffic Light, Cheatsheet & Triage
-             ================================================================ -->
-        <section class="sec reveal" id="ch-4">
+<section class="sec reveal" id="ch-4">
           <div class="sec-head">
             <div>
               <span class="sec-num">Chapter 04</span>
@@ -1710,10 +1809,7 @@
             </div>
           </div>
         </section>
-        <!-- ================================================================
-             CH 05: 2-Student Unified Project X-Ray & Verbatim Prompts
-             ================================================================ -->
-        <section class="sec reveal" id="ch-5">
+<section class="sec reveal" id="ch-5">
           <div class="sec-head">
             <div>
               <span class="sec-num">Chapter 05</span>
@@ -1862,10 +1958,7 @@
             </div>
           </div>
         </section>
-        <!-- ================================================================
-             CH 06: Web Service Map (Why Web + HTML/CSS/JS + FE/BE API Flow)
-             ================================================================ -->
-        <section class="sec reveal" id="ch-6">
+<section class="sec reveal" id="ch-6">
           <div class="sec-head">
             <div>
               <span class="sec-num">Chapter 06</span>
@@ -2165,16 +2258,196 @@
           </div>
         </section>
         <!-- ================================================================
-             CH 09: Docker Bind Mount & GitHub Savepoints
+             CH 09: Real Operating Costs, Electricity, Cloudflare Tiers & ROI
              ================================================================ -->
         <section class="sec reveal" id="ch-9">
           <div class="sec-head">
             <div>
               <span class="sec-num">Chapter 09</span>
+              <h2 class="sec-title">실제 운영 비용 계산기 &amp; 상업용 서버 비교</h2>
+              <p class="sec-one-liner">전기세·도메인·Cloudflare 무료/유료 기준까지 — 이 방식으로 <strong>1년에 얼마나 아끼는지</strong> 숫자로 확인합니다.</p>
+            </div>
+            <button class="done-btn" data-done="ch-9" type="button">✓ 완료</button>
+          </div>
+
+          <!-- 3-Column Real World Cost Comparison -->
+          <div class="cost-compare-grid">
+            <div class="cost-tier">
+              <div>
+                <span class="tag">일반적인 선택 1</span>
+                <h4 style="margin-top:8px;font-size:1.02rem;">🏢 외주 제작 + 유지보수</h4>
+                <div class="cost-price">연 500만~1,200만 원+</div>
+                <div class="cost-sub">초기 제작 300~1,000만 원 + 월 관리비 10~30만 원</div>
+                <ul class="cost-list">
+                  <li>❌ 버튼·문구 수정할 때마다 추가 비용·대기</li>
+                  <li>❌ 예약·파일 비교 같은 맞춤 기능 시 견적 급증</li>
+                  <li>❌ 서버·소스코드 소유권이 불명확한 경우 많음</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cost-tier">
+              <div>
+                <span class="tag tag-a">일반적인 선택 2</span>
+                <h4 style="margin-top:8px;font-size:1.02rem;">☁️ 상업용 클라우드 서버 (AWS 등)</h4>
+                <div class="cost-price">월 10만~25만 원+</div>
+                <div class="cost-sub">연간 약 120만~300만 원 (직접 개발해도 매달 발생)</div>
+                <ul class="cost-list">
+                  <li>• 앱 서버(EC2) + DB(RDS) + Redis 각각 과금</li>
+                  <li>• PDF·사진 트래픽(S3 전송량) 늘어나면 요금 급증</li>
+                  <li>• 무료 티어 끝나면 매달 달러 환율로 자동 결제</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cost-tier winner">
+              <div>
+                <h4 style="font-size:1.02rem;">💻 내 노트북 + 오픈소스 + Cloudflare</h4>
+                <div class="cost-price">월 약 5,000~10,000원</div>
+                <div class="cost-sub">초기 제작비 0원 · 연간 약 6만~12만 원 수준</div>
+                <ul class="cost-list">
+                  <li>✅ <b>전기요금:</b> 노트북 24시간 월 약 2,500~5,000원</li>
+                  <li>✅ <b>도메인(가비아):</b> 연 2~3만 원 (월 약 2,000원)</li>
+                  <li>✅ <b>SW·HTTPS·터널:</b> 전부 무료 오픈소스 &amp; 무료 티어</li>
+                  <li>✅ <b>수정·기능 추가:</b> 에이전트로 즉시 무료 반영</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Cost & Savings Calculator -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🧮 체험: 내 사업장/학원 조건으로 월 유지비 &amp; 연간 절감액 계산하기</div>
+              <span class="tag tag-g">실시간 자동 계산</span>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-controls">
+                <div class="calc-row">
+                  <label for="calcDevice">1. 24시간 켜둘 서버 장비 (전기요금 기준)</label>
+                  <select class="calc-select" id="calcDevice">
+                    <option value="3500">노트북 / 미니PC (평균 18~25W · 월 약 3,500원)</option>
+                    <option value="12000">일반 데스크톱 PC (평균 65~80W · 월 약 12,000원)</option>
+                    <option value="22000">고성능 데스크톱 (평균 120W+ · 월 약 22,000원)</option>
+                  </select>
+                </div>
+                <div class="calc-row">
+                  <label for="calcDomain">2. 도메인 비용 (가비아 .kr / .com 연간 갱신 기준)</label>
+                  <select class="calc-select" id="calcDomain">
+                    <option value="2000">가비아 .kr / .com 도메인 (연 24,000원 → 월 2,000원)</option>
+                    <option value="0">무료 기본 주소 사용 (GitHub Pages 등 · 0원)</option>
+                  </select>
+                </div>
+                <div class="calc-row">
+                  <label for="calcCf">3. Cloudflare 요금제</label>
+                  <select class="calc-select" id="calcCf">
+                    <option value="0">Free 무료 플랜 (터널 · HTTPS · 기본 보안 · 0원)</option>
+                    <option value="28000">Pro 유료 플랜 (월 $20 ≈ 28,000원 · 고급 WAF 필요 시)</option>
+                  </select>
+                </div>
+                <div class="calc-row">
+                  <label for="calcStorage">4. 파일 백업(Google Drive) &amp; 예약 알림</label>
+                  <select class="calc-select" id="calcStorage">
+                    <option value="0">무료 구간 (Google 15GB + 이메일/textbee 공기계 · 0원)</option>
+                    <option value="2400">Google One 100GB 추가 (월 2,400원)</option>
+                    <option value="15000">Google One 2TB + 공식 문자/알림톡 소량 (월 약 15,000원)</option>
+                  </select>
+                </div>
+                <div class="calc-row">
+                  <label for="calcAi">5. AI 코딩 에이전트 구독 (※ 완성 후 유지보수 안 하면 해지 가능)</label>
+                  <select class="calc-select" id="calcAi">
+                    <option value="0">완성 후 운영만 함 (구독 해지 · 월 0원)</option>
+                    <option value="29000">계속 기능 추가·고도화 (AI Pro 구독 유지 · 월 29,000원)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="calc-result">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">내 예상 월 운영비</div>
+                  <div class="calc-big" id="calcMonthlyTxt">5,500원 / 월</div>
+                  <div style="font-size:0.82rem;color:var(--text-sub);margin-top:2px;" id="calcYearlyTxt">연간 총 약 66,000원 (기존 인터넷 회선 활용)</div>
+
+                  <div class="calc-bar-wrap">
+                    <div class="calc-bar-item">
+                      <div class="calc-bar-lbl"><span>내 방식 (월 유지비)</span><span id="barMyLbl" style="color:var(--emerald);">5,500원</span></div>
+                      <div class="calc-bar-bg"><div class="calc-bar-fill" id="barMyFill" style="width:5%;background:var(--emerald);"></div></div>
+                    </div>
+                    <div class="calc-bar-item">
+                      <div class="calc-bar-lbl"><span>상업용 클라우드 (AWS 등 평균)</span><span>150,000원</span></div>
+                      <div class="calc-bar-bg"><div class="calc-bar-fill" style="width:100%;background:var(--amber);"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="calc-save-banner" id="calcSaveBanner">
+                  🎉 클라우드 서버 대비 <b>연간 약 173만 원 절약!</b><br/>
+                  <span style="font-size:0.78rem;color:var(--text-sub);">외주 제작비(초기 300~500만 원)까지 포함하면 첫해 <b>최소 450만 원 이상 세이브</b>됩니다.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloudflare Free vs Paid Criteria -->
+          <div class="stage">
+            <div class="stage-top" style="margin-bottom:10px;">
+              <div class="stage-label">☁️ Cloudflare 무료 vs 유료 — 정확히 언제 돈을 내야 하나요?</div>
+              <span class="tag tag-g">소규모 학원·매장은 무료로 충분</span>
+            </div>
+            <div class="cf-rule-grid">
+              <div class="cf-rule-box free">
+                <b style="color:var(--emerald);font-size:0.94rem;">✅ 무료(Free)로 계속 써도 되는 기준</b>
+                <ul>
+                  <li><b>방문자/트래픽:</b> 일반 학원·매장 홈페이지 (무료 플랜도 트래픽·HTTPS 무제한)</li>
+                  <li><b>직원·관리자 인증(Access):</b> 전용 접근 제어가 필요한 내부 인원이 <b>50명 이하</b></li>
+                  <li><b>파일 업로드:</b> 1회 업로드 파일 크기가 <b>100MB 이하</b> (PDF·사진은 보통 1~20MB)</li>
+                  <li><b>보안:</b> 기본 DDoS 방어 + Turnstile(스팸 봇 차단) 무료 제공</li>
+                </ul>
+              </div>
+              <div class="cf-rule-box paid">
+                <b style="color:var(--amber);font-size:0.94rem;">💳 유료(Pro 월 $20~ / 별도 확장)를 고민할 기준</b>
+                <ul>
+                  <li><b>내부 Access 사용자 50명 초과:</b> 전 직원·수강생 50명 이상에게 Cloudflare 전용 로그인을 걸 때 (단, 우리처럼 앱 자체 로그인을 쓰면 <b>수천 명이어도 무료!</b>)</li>
+                  <li><b>단일 100MB+ 초고용량 파일:</b> 고화질 영상 등을 한 번에 올릴 때 (※ 파일을 쪼개 올리는 분할 업로드로 무료 우회 가능)</li>
+                  <li><b>고급 방화벽(WAF) &amp; SLA:</b> 악의적 공격이 잦은 대형 커머스나 99.99% 장애 보상 계약이 필요할 때</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hidden Costs Checklist -->
+          <div class="grid-4" style="margin-top:14px;">
+            <div class="vcard">
+              <span class="vcard-ico">⚡</span>
+              <h4>전기세 주의점</h4>
+              <p>가정집 여름철 누진 구간이면 소폭 상승. <b>노트북·미니PC</b>가 데스크톱보다 전기세가 1/4 수준입니다.</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">🌐</span>
+              <h4>도메인 자동갱신</h4>
+              <p>가비아에서 1년마다 갱신 필요. 만료 놓치면 홈페이지가 안 열리므로 <b>자동갱신 알림</b>을 켜두세요.</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">📩</span>
+              <h4>문자·알림톡 비용</h4>
+              <p>하루 몇 통은 <b>textbee(공기계) 0원</b>으로 충분. 하루 수십~수백 통으로 커지면 공식 API(건당 ~10~20원) 전환.</p>
+            </div>
+            <div class="vcard">
+              <span class="vcard-ico">🤖</span>
+              <h4>AI 구독은 선택</h4>
+              <p>홈페이지를 <b>만들고 수정할 때만</b> AI 구독이 필요합니다. 완성 후 운영만 할 땐 구독을 꺼도 사이트는 유지됩니다.</p>
+            </div>
+          </div>
+        </section>
+<section class="sec reveal" id="ch-10">
+          <div class="sec-head">
+            <div>
+              <span class="sec-num">Chapter 10</span>
               <h2 class="sec-title">Docker 데이터 보관 &amp; Git 세이브포인트</h2>
               <p class="sec-one-liner">설정은 에이전트가 하지만, <strong>파일 유실 방지(바인드 마운트)</strong>와 <strong>코드 타임머신(GitHub)</strong> 원리는 꼭 알아두세요.</p>
             </div>
-            <button class="done-btn" data-done="ch-9" type="button">✓ 완료</button>
+            <button class="done-btn" data-done="ch-10" type="button">✓ 완료</button>
           </div>
 
           <!-- Interactive Bind Mount Demo -->
@@ -2239,14 +2512,14 @@
             </div>
           </div>
         </section>
-<section class="sec reveal" id="ch-10">
+<section class="sec reveal" id="ch-11">
           <div class="sec-head">
             <div>
-              <span class="sec-num">Chapter 10</span>
+              <span class="sec-num">Chapter 11</span>
               <h2 class="sec-title">디자인 오픈소스 레퍼런스</h2>
               <p class="sec-one-liner">마음에 드는 UI를 골라 에이전트에게 "이 스타일로 적용해 줘"라고 맡기세요.</p>
             </div>
-            <button class="done-btn" data-done="ch-10" type="button">✓ 완료</button>
+            <button class="done-btn" data-done="ch-11" type="button">✓ 완료</button>
           </div>
 
           <div class="grid-2">
@@ -2310,15 +2583,145 @@
               </div>
             </div>
           </div>
+        
+          <!-- NEW: Visual UI Order Language Dictionary for Non-Developers -->
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-label">🗣️ 비전공자용 "화면 수정 주문 언어" 비주얼 사전 (클릭해서 복사)</div>
+              <span class="tag tag-p">"예쁘게 해줘" 대신 이렇게 말하세요</span>
+            </div>
+
+            <div class="ui-dict-grid">
+              <!-- 1. Padding / Gap -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual">
+                    <div style="display:flex;gap:12px;padding:10px 14px;border:1.5px dashed var(--primary);border-radius:8px;background:var(--bg-surface);">
+                      <div style="width:36px;height:22px;border-radius:5px;background:var(--primary-light);border:1px solid var(--primary);"></div>
+                      <div style="width:36px;height:22px;border-radius:5px;background:var(--primary-light);border:1px solid var(--primary);"></div>
+                    </div>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">여백 (Padding / Gap)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">박스 안쪽 숨 쉴 공간과 카드 사이 간격</p>
+                  <div class="ui-order-say" id="uiSay1">"화면이 답답해 보여. 카드 안쪽 여백(padding)과 카드 사이 간격(gap)을 좀 더 넓혀줘."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay1" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+
+              <!-- 2. Card Grid -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual">
+                    <div style="display:grid;grid-template-columns:repeat(3,36px);gap:6px;">
+                      <div style="height:26px;border-radius:5px;background:var(--cyan-light);border:1px solid var(--cyan);"></div>
+                      <div style="height:26px;border-radius:5px;background:var(--cyan-light);border:1px solid var(--cyan);"></div>
+                      <div style="height:26px;border-radius:5px;background:var(--cyan-light);border:1px solid var(--cyan);"></div>
+                    </div>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">카드 그리드 (Card Grid)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">게시판 줄글 대신 바둑판 모양 썸네일 배치</p>
+                  <div class="ui-order-say" id="uiSay2">"목록을 줄글 말고 썸네일이 보이는 카드 그리드로 바꿔줘. PC는 3열, 모바일은 1열로."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay2" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+
+              <!-- 3. Sticky Header -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual" style="flex-direction:column;justify-content:flex-start;padding:0;">
+                    <div style="width:100%;height:20px;background:var(--primary);color:#fff;font-size:0.65rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;padding:0 8px;"><span>고정 상단바</span><span>예약하기</span></div>
+                    <div style="font-size:0.68rem;color:var(--text-muted);margin-top:14px;">↓ 스크롤해도 상단 메뉴 고정</div>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">고정 헤더 (Sticky Header)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">화면을 아래로 내려도 메뉴·예약 버튼 유지</p>
+                  <div class="ui-order-say" id="uiSay3">"상단 메뉴바를 스크롤해도 위에 붙어 있는 Sticky Header로 만들고 예약 버튼을 강조해 줘."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay3" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+
+              <!-- 4. Modal Popup -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual" style="background:rgba(15,23,42,0.28);">
+                    <div style="width:110px;background:var(--bg-surface);border-radius:7px;padding:7px 9px;box-shadow:var(--shadow-md);font-size:0.68rem;font-weight:800;display:flex;justify-content:space-between;">
+                      <span>📄 미리보기</span><span>✕</span>
+                    </div>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">모달 팝업 (Modal)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">페이지 이동 없이 현재 화면 위에 창 띄우기</p>
+                  <div class="ui-order-say" id="uiSay4">"과제 카드를 클릭하면 페이지 이동하지 말고 현재 화면 위에 모달 팝업으로 바로 띄워줘."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay4" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+
+              <!-- 5. Skeleton Loading -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual" style="flex-direction:column;gap:6px;align-items:stretch;padding:12px 18px;">
+                    <div class="skel-bar" style="width:70%;"></div>
+                    <div class="skel-bar" style="width:100%;"></div>
+                    <div class="skel-bar" style="width:45%;"></div>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">스켈레톤 로딩 (Skeleton)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">사진·문서 불러올 때 깜빡이는 뼈대 화면</p>
+                  <div class="ui-order-say" id="uiSay5">"파일을 불러오는 동안 빈 화면 대신 부드러운 스켈레톤 로딩 UI를 보여줘."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay5" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+
+              <!-- 6. Toast Notification -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual" style="align-items:flex-end;justify-content:flex-end;padding:8px;">
+                    <div style="background:#0f172a;color:#fff;font-size:0.68rem;font-weight:800;padding:5px 10px;border-radius:7px;">✅ 예약이 접수되었습니다</div>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">토스트 알림 (Toast)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">저장·복사 후 구석에 잠깐 떴다 사라지는 알림</p>
+                  <div class="ui-order-say" id="uiSay6">"버튼 눌렀을 때 딱딱한 alert 창 대신 화면 아래에 잠깐 떴다 사라지는 토스트 알림으로 바꿔줘."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay6" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+
+              <!-- 7. Bottom Sheet (Mobile) -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual" style="align-items:flex-end;background:rgba(15,23,42,0.18);padding:0;">
+                    <div style="width:120px;height:36px;background:var(--bg-surface);border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;padding-top:5px;font-size:0.66rem;font-weight:800;">
+                      <div style="width:24px;height:3px;border-radius:9px;background:var(--border-strong);margin-bottom:4px;"></div>
+                      <span>📱 필터 / 피드백</span>
+                    </div>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">바텀 시트 (Bottom Sheet)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">모바일에서 아래에서 스르륵 올라오는 메뉴</p>
+                  <div class="ui-order-say" id="uiSay7">"모바일에서는 댓글·필터 메뉴가 화면 아래에서 올라오는 바텀 시트 형태로 동작하게 해줘."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay7" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+
+              <!-- 8. Empty State -->
+              <div class="ui-dict-card">
+                <div>
+                  <div class="ui-mini-visual" style="flex-direction:column;gap:3px;">
+                    <span style="font-size:1.1rem;">📭</span>
+                    <span style="font-size:0.68rem;color:var(--text-muted);font-weight:700;">아직 제출된 과제가 없어요</span>
+                  </div>
+                  <h4 style="margin-top:9px;font-size:0.9rem;">빈 화면 안내 (Empty State)</h4>
+                  <p style="font-size:0.76rem;margin-bottom:8px;">데이터가 0개일 때 휑하지 않게 띄우는 안내</p>
+                  <div class="ui-order-say" id="uiSay8">"게시글이나 예약이 0개일 때 휑하게 비워두지 말고 안내 문구와 작성 버튼(Empty State)을 넣어줘."</div>
+                </div>
+                <button class="btn-o" data-copy="uiSay8" type="button" style="width:100%;padding:5px;font-size:0.76rem;">📋 주문 멘트 복사</button>
+              </div>
+            </div>
+          </div>
         </section>
-<section class="sec reveal" id="ch-11">
+<section class="sec reveal" id="ch-12">
           <div class="sec-head">
             <div>
-              <span class="sec-num">Chapter 11</span>
+              <span class="sec-num">Chapter 12</span>
               <h2 class="sec-title">실습 체크리스트 &amp; 한 줄 용어 사전</h2>
               <p class="sec-one-liner">체크 상태는 자동 저장됩니다. 모르는 단어만 빠르게 검색하세요.</p>
             </div>
-            <button class="done-btn" data-done="ch-11" type="button">✓ 완료</button>
+            <button class="done-btn" data-done="ch-12" type="button">✓ 완료</button>
           </div>
 
           
@@ -3115,7 +3518,7 @@
       const sList = document.getElementById('sList');
       const idx = [
         ...secs.map((s) => ({ t: s.querySelector('.sec-title').textContent, d: s.querySelector('.sec-one-liner').textContent, h: '#' + s.id })),
-        ...gloss.map(([t, d]) => ({ t: '[용어] ' + t, d, h: '#ch-11' }))
+        ...gloss.map(([t, d]) => ({ t: '[용어] ' + t, d, h: '#ch-12' }))
       ];
       function openS() { sModal.classList.add('open'); sInput.value = ''; renderS(''); setTimeout(() => sInput.focus(), 40); }
       function closeS() { sModal.classList.remove('open'); }
@@ -3134,6 +3537,54 @@
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openS(); }
         else if (e.key === 'Escape' && sModal.classList.contains('open')) closeS();
       });
+    
+      /* ======================================================================
+         v7 NEW: Ch09 Interactive Operating Cost & Savings Calculator
+         ====================================================================== */
+      const calcDevice = document.getElementById('calcDevice');
+      const calcDomain = document.getElementById('calcDomain');
+      const calcCf = document.getElementById('calcCf');
+      const calcStorage = document.getElementById('calcStorage');
+      const calcAi = document.getElementById('calcAi');
+
+      const calcMonthlyTxt = document.getElementById('calcMonthlyTxt');
+      const calcYearlyTxt = document.getElementById('calcYearlyTxt');
+      const barMyLbl = document.getElementById('barMyLbl');
+      const barMyFill = document.getElementById('barMyFill');
+      const calcSaveBanner = document.getElementById('calcSaveBanner');
+
+      function updateCostCalc() {
+        const monthly =
+          parseInt(calcDevice.value, 10) +
+          parseInt(calcDomain.value, 10) +
+          parseInt(calcCf.value, 10) +
+          parseInt(calcStorage.value, 10) +
+          parseInt(calcAi.value, 10);
+
+        const yearly = monthly * 12;
+        const cloudMonthly = 150000;
+        const cloudYearly = cloudMonthly * 12;
+        const savedYearly = Math.max(0, cloudYearly - yearly);
+        const firstYearSavedWithAgency = savedYearly + 3000000;
+
+        const fmt = (n) => n.toLocaleString('ko-KR');
+        calcMonthlyTxt.textContent = `${fmt(monthly)}원 / 월`;
+        calcYearlyTxt.textContent = `연간 총 약 ${fmt(yearly)}원 (기존 인터넷 회선 활용 기준)`;
+        barMyLbl.textContent = `${fmt(monthly)}원`;
+
+        const pct = Math.min(100, Math.max(4, Math.round((monthly / cloudMonthly) * 100)));
+        barMyFill.style.width = pct + '%';
+
+        const savedMan = Math.round(savedYearly / 10000);
+        const totalFirstMan = Math.round(firstYearSavedWithAgency / 10000);
+        calcSaveBanner.innerHTML = `🎉 상업용 클라우드 대비 <b>연간 약 ${fmt(savedMan)}만 원 절약!</b><br/><span style="font-size:0.78rem;color:var(--text-sub);">초기 외주 제작비(최소 300만 원)까지 아끼면 첫해 <b>약 ${fmt(totalFirstMan)}만 원 이상 세이브</b>됩니다.</span>`;
+      }
+
+      [calcDevice, calcDomain, calcCf, calcStorage, calcAi].forEach((el) => {
+        el?.addEventListener('change', updateCostCalc);
+      });
+      updateCostCalc();
+
     })();
 </script>
 </body>
